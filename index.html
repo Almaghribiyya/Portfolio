@@ -69,9 +69,9 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 mb-10 md:mb-0">
-                    <p class="eyebrow mb-4">Open for internship and freelance opportunities</p>
+                    <p class="eyebrow mb-4">Open for internship, work, and freelance opportunities</p>
                     <h1 class="text-4xl md:text-5xl font-bold mb-4">Hi, I'm <span class="gradient-text">Rezka Al Maghribi</span></h1>
-                    <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-6">Informatics Graduate Building Reliable AI and Software Products</h2>
+                    <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-6">Informatics Graduate Passionate About Software Development and AI Engineering</h2>
                     <p class="text-lg text-gray-600 mb-8">Built an end-to-end Qur'an RAG application with 6,236 indexed verses and validated quality using RAGAS and usability testing. I focus on production-ready systems with measurable outcomes.</p>
                     <div class="flex flex-wrap gap-4">
                         <a href="#projects" class="px-6 py-3 rounded-lg button-primary">View Projects</a>
@@ -105,6 +105,9 @@
                         </a>
                         <a href="https://www.linkedin.com/in/muhammad-rezka-al-maghribi-a04299284/" target="_blank" rel="noopener noreferrer" class="text-gray-700" aria-label="LinkedIn Profile">
                             <i class="fab fa-linkedin fa-2x"></i>
+                        </a>
+                        <a href="mailto:rezkaalmamuhammad@gmail.com" class="text-gray-700" aria-label="Email">
+                            <i class="fas fa-envelope fa-2x"></i>
                         </a>
                         <a href="https://www.instagram.com/rezkaalma" target="_blank" rel="noopener noreferrer" class="text-gray-700" aria-label="Instagram Profile">
                             <i class="fab fa-instagram fa-2x"></i>
@@ -192,56 +195,14 @@
             <div class="projects-toolbar mb-8">
                 <div class="flex flex-wrap gap-2 mb-4" id="project-filters">
                     <button class="filter-btn active" data-filter="all" type="button">All</button>
-                    <button class="filter-btn" data-filter="web" type="button">Web</button>
-                    <button class="filter-btn" data-filter="mobile" type="button">Mobile</button>
                     <button class="filter-btn" data-filter="ai" type="button">AI</button>
                     <button class="filter-btn" data-filter="game" type="button">Game</button>
-                    <button class="filter-btn" data-filter="uiux" type="button">UI/UX</button>
                     <button class="filter-btn" data-filter="security" type="button">Security</button>
                 </div>
                 <label for="project-search" class="sr-only">Search project</label>
                 <input id="project-search" type="text" placeholder="Search project title or tech stack..." class="project-search-input">
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col"
-                     data-project-title="Qur'an RAG Mobile QA System"
-                     data-project-desc="End-to-end Android question-answering system using Flutter, FastAPI, Qdrant (HNSW + multilingual-e5-base 768-dim), LangChain, and Gemini 2.5 Flash. Indexed 6,236 verses from 114 surahs. Evaluated with RAGAS (Context Precision 0.824, Answer Relevancy 0.867, Faithfulness 0.623), PSSUQ score 1.53, and theological expert rating 3.8/4.0."
-                     data-project-tags="AI,Mobile,Flutter,FastAPI,Qdrant,LangChain,Gemini,RAGAS"
-                     data-category="ai"
-                     data-project-url="#"
-                     data-project-image="assets/images/Portfolio.png">
-
-                    <img src="assets/images/Portfolio.png" alt="Qur'an RAG System" class="project-card-image">
-
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Qur'an RAG Mobile QA</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">Indexed 6,236 verses with measurable RAG quality and excellent usability (PSSUQ 1.53).</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col" 
-                     data-project-title="Portfolio Website" 
-                     data-project-desc="Responsive portfolio website redesigned with conversion-focused UX, project filtering, and content structure optimized for recruiter scanning." 
-                     data-project-tags="Web,HTML,Tailwind CSS,JavaScript"
-                     data-category="web"
-                     data-project-url="https://almaghribiyya-portfolio.vercel.app/"
-                     data-project-image="assets/images/Portfolio.png">
-                    
-                    <img src="assets/images/Portfolio.png" alt="Screenshot Portfolio Website" class="project-card-image">
-                    
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Portfolio Website</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">This personal portfolio website.</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                            <a href="https://almaghribiyya-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-demo-btn text-slate-700 font-medium">Live Demo</a>
-                        </div>
-                    </div>
-                </div>
                 
                 <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col" 
                      data-project-title="Blade of Lumora" 
@@ -268,17 +229,16 @@
                      data-project-desc="AMIA is a responsive medical chatbot prototype built as an agentic LLM + RAG system for disease information support using Python, Streamlit, and LangChain." 
                      data-project-tags="AI,Python,Streamlit,LangChain,RAG"
                      data-category="ai"
-                     data-project-url="https://agentic-medical.streamlit.app/"
+                     data-project-url="#"
                      data-project-image="assets/images/agentic_medical.png">
                     
                     <img src="assets/images/agentic_medical.png" alt="Screenshot New Project" class="project-card-image">
                     
                     <div class="p-6 flex flex-col flex-grow">
                         <h3 class="text-xl font-semibold mb-2">Agentic Medical</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">An agentic system integrated with LLM, RAG, and a search engine.</p>
+                        <p class="text-gray-600 mb-4 flex-grow">Responsive medical chatbot prototype built with an LLM + RAG approach.</p>
                         <div class="mt-auto flex justify-between items-center">
                             <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                            <a href="https://agentic-medical.streamlit.app/" target="_blank" rel="noopener noreferrer" class="live-demo-btn text-slate-700 font-medium">Live Demo</a>
                         </div>
                     </div>
                 </div>
@@ -302,45 +262,42 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col"
-                     data-project-title="BAHLIL (Book Archive and Highlight Library)"
-                     data-project-desc="Native Android app delivered by a 5-student team for platform programming coursework. Core features include role-based Firebase authentication, CRUD book management, search, bookmarks, reading history, profile management, and light/dark/system theming."
-                     data-project-tags="Mobile,Android,Java,Firebase,Firestore,Material Design"
-                     data-category="mobile"
-                     data-project-url="#"
-                     data-project-image="assets/images/Portfolio.png">
-
-                    <img src="assets/images/Portfolio.png" alt="BAHLIL Android App" class="project-card-image">
-
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">BAHLIL Android App</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">Led delivery and development for a team of five with complete archive workflow features.</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col"
-                     data-project-title="TrashHero"
-                     data-project-desc="Community-based mobile UI/UX concept designed in Figma to encourage environmental cleanliness through gamified participation. Won 3rd Place at FIK FAIR UI/UX Competition 2023."
-                     data-project-tags="UI/UX,Mobile,Figma,Competition"
-                     data-category="uiux"
-                     data-project-url="#"
-                     data-project-image="assets/images/Portfolio.png">
-
-                    <img src="assets/images/Portfolio.png" alt="TrashHero UI/UX" class="project-card-image">
-
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">TrashHero</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">Award-winning UI/UX concept focused on behavior change through gamification.</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                        </div>
-                    </div>
-                </div>
                 
+            </div>
+
+            <div class="project-notes mt-12">
+                <h3 class="text-2xl font-semibold mb-4">Additional Project Experience</h3>
+                <p class="text-gray-600 mb-6">Projects below are documented in my CV and include measurable outcomes, but currently have no public live demo and/or no final public screenshots.</p>
+
+                <div class="project-note-item">
+                    <h4 class="text-lg font-semibold">RAG-Based Al-Qur'an Question Answering System (Thesis)</h4>
+                    <p class="text-gray-600 mt-2">Built an end-to-end Android QA app using Flutter, FastAPI, Qdrant, LangChain, and Gemini 2.5 Flash with Firebase integration.</p>
+                    <p class="text-sm text-gray-500 mt-2"><strong>Metrics:</strong> 6,236 indexed verses from 114 surahs, RAGAS Context Precision 0.824, Answer Relevancy 0.867, Faithfulness 0.623, PSSUQ 1.53, Expert Rating 3.8/4.0.</p>
+                </div>
+
+                <div class="project-note-item">
+                    <h4 class="text-lg font-semibold">BAHLIL (Book Archive and Highlight Library)</h4>
+                    <p class="text-gray-600 mt-2">Served as Project Manager and Developer in a 5-student team delivering a native Android archive application.</p>
+                    <p class="text-sm text-gray-500 mt-2"><strong>Scope:</strong> Role-based auth, book CRUD, search, bookmarks, reading history, profile management, and light/dark/system themes.</p>
+                </div>
+
+                <div class="project-note-item">
+                    <h4 class="text-lg font-semibold">TrashHero</h4>
+                    <p class="text-gray-600 mt-2">Designed a gamified community app concept to encourage environmental cleanliness.</p>
+                    <p class="text-sm text-gray-500 mt-2"><strong>Achievement:</strong> 3rd Place, FIK FAIR UI/UX Competition 2023.</p>
+                </div>
+
+                <div class="project-note-item">
+                    <h4 class="text-lg font-semibold">The Coffee Cave</h4>
+                    <p class="text-gray-600 mt-2">Designed web UI/UX for a coffee shop platform integrating digital payments to support MSMEs and SDGs-related goals.</p>
+                    <p class="text-sm text-gray-500 mt-2"><strong>Contribution:</strong> Low-fidelity wireframes, high-fidelity screens, and interactive prototypes.</p>
+                </div>
+
+                <div class="project-note-item">
+                    <h4 class="text-lg font-semibold">WooDefender</h4>
+                    <p class="text-gray-600 mt-2">Designed mobile UI/UX for an app addressing digital sexual violence through image watermarking and edited-image classification.</p>
+                    <p class="text-sm text-gray-500 mt-2"><strong>Contribution:</strong> User-centered flow design, wireframes, high-fidelity prototypes.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -350,15 +307,30 @@
             <h2 class="text-3xl font-bold mb-12 section-title">Skills</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="bg-white p-6 rounded-lg shadow-sm">
-                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-code text-emerald-700 mr-3"></i> Technical Skills</h3>
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-code text-emerald-700 mr-3"></i> Programming & Languages</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Python</span> <span class="skill-tag">JavaScript</span> <span class="skill-tag">PHP</span> <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">Python</span> <span class="skill-tag">Dart</span> <span class="skill-tag">JavaScript</span>
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
-                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-language text-emerald-700 mr-3"></i> Soft Skills & Languages</h3>
-                    <h4 class="font-medium">Languages: <span class="skill-tag">Indonesian</span> <span class="skill-tag">English</span></h4>
-                    <h4 class="font-medium mt-2">Soft Skills: <span class="skill-tag">Technical Writing</span> <span class="skill-tag">Teamwork</span></h4>
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-brain text-emerald-700 mr-3"></i> AI/ML Stack</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">LangChain</span> <span class="skill-tag">RAG</span> <span class="skill-tag">Google Gemini API</span>
+                        <span class="skill-tag">Multilingual-E5 Embeddings</span> <span class="skill-tag">Generative AI</span> <span class="skill-tag">Qdrant</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-toolbox text-emerald-700 mr-3"></i> Frameworks & Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">FastAPI</span> <span class="skill-tag">Flutter</span> <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">Git</span> <span class="skill-tag">Docker</span> <span class="skill-tag">Postman</span>
+                        <span class="skill-tag">Figma</span> <span class="skill-tag">Supabase</span> <span class="skill-tag">MySQL</span> <span class="skill-tag">MongoDB</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-language text-emerald-700 mr-3"></i> Languages</h3>
+                    <h4 class="font-medium">Indonesian: <span class="skill-tag">Native</span></h4>
+                    <h4 class="font-medium mt-2">English: <span class="skill-tag">Intermediate</span></h4>
                 </div>
             </div>
         </div>
@@ -413,6 +385,9 @@
                     </a>
                     <a href="https://www.linkedin.com/in/muhammad-rezka-al-maghribi-a04299284/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white" aria-label="LinkedIn">
                         <i class="fab fa-linkedin-in fa-lg"></i>
+                    </a>
+                    <a href="mailto:rezkaalmamuhammad@gmail.com" class="text-gray-400 hover:text-white" aria-label="Email">
+                        <i class="fas fa-envelope fa-lg"></i>
                     </a>
                     <a href="https://www.instagram.com/rezkaalma" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white" aria-label="Instagram">
                         <i class="fab fa-instagram fa-lg"></i>

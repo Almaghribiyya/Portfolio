@@ -337,6 +337,23 @@ input:focus, textarea:focus {
     display: none !important;
 }
 
+/* .project-notes */
+.project-notes {
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+}
+
+/* .project-note-item */
+.project-note-item {
+    padding: 1rem 0;
+    border-bottom: 1px dashed #d7dee8;
+}
+
+/* .project-note-item:last-child */
+.project-note-item:last-child {
+    border-bottom: none;
+}
+
 /* .skill-tag */
 .skill-tag {
     background-color: #ecf1f8;
