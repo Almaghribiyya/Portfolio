@@ -38,6 +38,16 @@ document.addEventListener('DOMContentLoaded', function() {
         currentYearEl.textContent = new Date().getFullYear();
     }
 
+    // Reading progress bar
+    const scrollProgress = document.getElementById('scroll-progress');
+    if (scrollProgress) {
+        window.addEventListener('scroll', () => {
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+            scrollProgress.style.width = `${progress}%`;
+        });
+    }
+
     // IntersectionObserver for animations on scroll
     const animatedElements = document.querySelectorAll('.card-hover, .timeline-item');
     if ("IntersectionObserver" in window) {
@@ -141,42 +151,54 @@ document.addEventListener('DOMContentLoaded', function() {
                 closeModal();
             }
         });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('flex')) {
+                closeModal();
+            }
+        });
     }
 
-    // --- LOGIC UNTUK FORM SPREE (INI YANG PENTING) ---
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('contact-form-status');
+    // Project filtering and search
+    const projectGrid = document.getElementById('projects-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectSearch = document.getElementById('project-search');
+    let activeFilter = 'all';
 
-    if (contactForm && formStatus) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault(); // Mencegah form redirect ke halaman Formspree
-            const form = e.target;
-            const data = new FormData(form);
-            
-            formStatus.innerHTML = '<p class="text-gray-600">Sending...</p>';
-            formStatus.className = 'mt-4 text-center';
+    function filterProjects() {
+        if (!projectGrid) return;
+        const cards = projectGrid.querySelectorAll('.card-hover');
+        const searchTerm = projectSearch ? projectSearch.value.toLowerCase().trim() : '';
 
-            fetch(form.action, {
-                method: form.method,
-                body: data,
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    formStatus.innerHTML = '<p class="text-green-600 font-medium">Thank you! Your message has been sent successfully.</p>';
-                    form.reset(); // Membersihkan semua input field setelah berhasil
-                } else {
-                    response.json().then(data => {
-                        if (Object.hasOwn(data, 'errors')) {
-                            formStatus.innerHTML = data["errors"].map(error => error["message"]).join(", ");
-                        } else {
-                            formStatus.innerHTML = '<p class="text-red-600 font-medium">Oops! There was a problem submitting your form.</p>';
-                        }
-                    });
-                }
-            }).catch(error => {
-                formStatus.innerHTML = '<p class="text-red-600 font-medium">Oops! There was a network error.</p>';
+        cards.forEach((card) => {
+            const category = (card.dataset.category || '').toLowerCase();
+            const title = (card.dataset.projectTitle || '').toLowerCase();
+            const tags = (card.dataset.projectTags || '').toLowerCase();
+
+            const matchCategory = activeFilter === 'all' || category === activeFilter;
+            const matchSearch = searchTerm.length === 0 || title.includes(searchTerm) || tags.includes(searchTerm);
+
+            if (matchCategory && matchSearch) {
+                card.classList.remove('project-hidden');
+            } else {
+                card.classList.add('project-hidden');
+            }
+        });
+    }
+
+    if (filterBtns.length > 0) {
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach((item) => item.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter || 'all';
+                filterProjects();
             });
         });
+    }
+
+    if (projectSearch) {
+        projectSearch.addEventListener('input', filterProjects);
     }
 
     // Combined On Scroll Functions
