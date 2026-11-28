@@ -64,6 +64,63 @@ html {
     border-bottom: 1px solid rgba(214, 221, 232, 0.6);
 }
 
+/* .brand-mark */
+.brand-mark {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: #fff;
+    background: var(--gradient);
+    box-shadow: var(--shadow-sm);
+}
+
+/* .hero-visual-wrap */
+.hero-visual-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* .student-animation */
+.student-animation {
+    margin-top: -1.5rem;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 0.45rem 0.85rem;
+    box-shadow: var(--shadow-sm);
+    animation: floatUpDown 3s ease-in-out infinite;
+}
+
+/* .student-animation-figure */
+.student-animation-figure {
+    width: 62px;
+    height: 62px;
+    display: block;
+    transform-origin: center;
+    animation: typingPulse 1.3s ease-in-out infinite;
+}
+
+/* @keyframes floatUpDown */
+@keyframes floatUpDown {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+    100% { transform: translateY(0); }
+}
+
+/* @keyframes typingPulse */
+@keyframes typingPulse {
+    0% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(2deg) scale(1.04); }
+    100% { transform: rotate(-2deg) scale(1); }
+}
+
 /* .eyebrow */
 .eyebrow {
     display: inline-flex;
@@ -425,6 +482,13 @@ a[aria-label="Resume PDF"]:hover {
     }
     .projects-toolbar {
         gap: 0.8rem;
+    }
+    .student-animation {
+        margin-top: -1rem;
+    }
+    .student-animation-figure {
+        width: 52px;
+        height: 52px;
     }
 }
 
