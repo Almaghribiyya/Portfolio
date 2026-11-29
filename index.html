@@ -6,19 +6,19 @@
     <title>Muhammad Rezka Al Maghribi | Informatics Portfolio</title>
     
     <meta name="author" content="Muhammad Rezka Al Maghribi">
-    <meta name="description" content="Portfolio of Muhammad Rezka Al Maghribi, an Informatics student and developer passionate about software development and AI Engineering.">
+    <meta name="description" content="Portfolio of Muhammad Rezka Al Maghribi, an Informatics graduate focused on software development, data science, and AI engineering.">
     <meta name="keywords" content="informatics, developer, portfolio, muhammad rezka al maghribi, programming, artificial intelligence">
     
     <meta property="og:type" content="website">
     <meta property="og:title" content="Muhammad Rezka Al Maghribi | Portfolio">
-    <meta property="og:description" content="Informatics student & developer passionate about creating innovative solutions with code.">
+    <meta property="og:description" content="Informatics graduate focused on software development, data science, and AI engineering.">
     <meta property="og:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/foto_profil.jpg"> 
     <meta property="og:url" content="https://almaghribiyya-portfolio.vercel.app/">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Muhammad Rezka Al Maghribi | Portfolio">
-    <meta property="og:description" content="Informatics student & developer passionate about creating innovative solutions with code.">
-    <meta property="og:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/foto_profil.jpg">
+    <meta name="twitter:description" content="Informatics graduate focused on software development, data science, and AI engineering.">
+    <meta name="twitter:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/foto_profil.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,16 +36,17 @@
                 <div class="flex items-center">
                     <a href="#home" class="brand-mark" aria-label="Go to homepage">RM</a>
                 </div>
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden md:flex items-center space-x-4 lg:space-x-8">
                     <a href="#home" class="nav-link text-gray-700">Home</a>
+                    <a href="#projects" class="nav-link text-gray-700">Projects</a>
                     <a href="#about" class="nav-link text-gray-700">About</a>
                     <a href="#experience" class="nav-link text-gray-700">Experience</a>
-                    <a href="#projects" class="nav-link text-gray-700">Projects</a>
+                    <a href="#publications" class="nav-link text-gray-700">Publications</a>
                     <a href="#skills" class="nav-link text-gray-700">Skills</a>
                     <a href="assets/Muhammad%20Rezka%20Al%20Maghribi.pdf" download class="inline-flex items-center px-4 py-2 rounded-lg button-primary">Download CV</a>
                 </div>
                 <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-700" aria-label="Toggle menu">
+                    <button id="menu-btn" class="text-gray-700" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -56,38 +57,324 @@
         <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg border-t border-gray-100">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Home</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Projects</a>
                 <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">About</a>
                 <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Experience</a>
-                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Projects</a>
+                <a href="#publications" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Publications</a>
                 <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Skills</a>
                 <a href="assets/Muhammad%20Rezka%20Al%20Maghribi.pdf" download class="block px-3 py-2 rounded-md text-base font-semibold text-gray-900 hover:bg-gray-50">Download CV</a>
             </div>
         </div>
     </nav>
 
-    <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 hero-surface">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-10 md:mb-0">
-                    <p class="eyebrow mb-4">Open for internship, work, and freelance opportunities</p>
-                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Hi, I'm <span class="gradient-text">Rezka Al Maghribi</span></h1>
-                    <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 mb-6">Informatics Graduate Passionate About Software Development and AI Engineering</h2>
-                    <p class="text-lg text-gray-600 mb-8">Built an end-to-end Qur'an RAG application with 6,236 indexed verses and validated quality using RAGAS and usability testing. I focus on production-ready systems with measurable outcomes.</p>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="#projects" class="px-6 py-3 rounded-lg button-primary">View Projects</a>
-                    </div>
+    <section id="home" class="pt-24 pb-10 md:pt-36 md:pb-20 hero-surface">
+        <div class="hero-layout max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div>
+                <div class="hero-identity mb-5">
+                    <img src="assets/images/foto_profil.jpg" alt="Rezka Al Maghribi" width="64" height="64" class="hero-portrait">
+                    <p>Informatics graduate · Jakarta, Indonesia</p>
                 </div>
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="hero-visual-wrap">
-                        <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl hero-image-container">
-                            <img src="assets/images/foto_profil.jpg" alt="Foto Profil Rezka Al Maghribi" class="w-full h-full object-cover">
-                        </div>
-                        <div class="student-animation" aria-label="Animated student coding illustration">
-                            <img src="https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/1F468-200D-1F4BB.svg" alt="Animated open-source coding student illustration" class="student-animation-figure">
-                        </div>
-                    </div>
+                <h1 class="hero-title mb-3">Rezka Al Maghribi</h1>
+                <h2 class="text-xl md:text-2xl font-semibold mb-4">AI Engineering &amp; Software Development</h2>
+                <p class="hero-summary mb-4 md:mb-6">For my thesis, I built an Android app that answers questions about the Qur’an using retrieval-augmented generation (RAG) and 6,236 verses from Indonesia’s Ministry of Religious Affairs.</p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#projects" class="hero-project-link">View Projects</a>
+                    <a href="#cta" class="hero-contact-link">Get in Touch</a>
                 </div>
+                <p class="hero-availability mt-3 md:mt-5">Open to full-time roles, internships, and freelance work</p>
             </div>
+            <div class="ladder-start" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <div class="site-ladder" hidden>
+        <div class="ladder-track" aria-hidden="true"></div>
+        <div class="ladder-rider">
+            <div class="ladder-student" aria-hidden="true">
+                <span class="student-pack"></span>
+                <span class="student-leg"></span>
+                <span class="student-leg student-leg-right"></span>
+                <span class="student-shirt"></span>
+                <span class="student-head"></span>
+                <span class="student-glasses"></span>
+                <span class="student-arm"></span>
+                <span class="student-arm student-arm-right"></span>
+            </div>
+            <div class="ladder-navigation">
+                <button class="ladder-chat" type="button" aria-label="Explore portfolio sections" aria-controls="ladder-menu" aria-expanded="false">
+                    <span class="ladder-chat-icon" aria-hidden="true"></span>
+                </button>
+                <nav id="ladder-menu" class="ladder-menu" aria-label="Explore the portfolio" hidden>
+                    <a href="#projects">Projects</a>
+                    <a href="#education">Education</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#publications">Publications</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#cta">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <section id="projects" class="py-16 projects-surface">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-7 section-title">Projects</h2>
+            <div class="projects-toolbar mb-8">
+                <div class="flex flex-wrap gap-2" id="project-filters" role="group" aria-label="Filter by project category">
+                    <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">All</button>
+                    <button class="filter-btn" data-filter="ai" type="button" aria-pressed="false">AI</button>
+                    <button class="filter-btn" data-filter="android" type="button" aria-pressed="false">Android</button>
+                    <button class="filter-btn" data-filter="web" type="button" aria-pressed="false">Web</button>
+                    <button class="filter-btn" data-filter="software" type="button" aria-pressed="false">Software</button>
+                    <button class="filter-btn" data-filter="design" type="button" aria-pressed="false">UI/UX</button>
+                    <button class="filter-btn" data-filter="data" type="button" aria-pressed="false">Data</button>
+                    <button class="filter-btn" data-filter="game" type="button" aria-pressed="false">Game</button>
+                    <button class="filter-btn" data-filter="security" type="button" aria-pressed="false">Security</button>
+                </div>
+                <label for="project-search" class="sr-only">Search projects</label>
+                <input id="project-search" type="search" placeholder="Search projects or technologies" class="project-search-input">
+            </div>
+            <div class="projects-grid" id="projects-grid">
+                <article class="project-card project-featured" data-category="ai android" data-project-description="Built the Flutter Android app and FastAPI backend. Qdrant used HNSW indexing and 768-dimensional multilingual-e5-base embeddings to retrieve verses. LangChain coordinated retrieval and generation with Gemini 2.5 Flash, and Firebase handled authentication and storage. The evaluation measured RAGAS context precision (0.824), answer relevancy (0.867), faithfulness (0.623), PSSUQ usability (1.53), and an expert rating of 3.8/4.0.">
+                    <div class="project-card-body">
+                        <p class="project-role">Thesis &#183; Full-stack Developer</p>
+                        <h3>Qur&#8217;an Question Answering System</h3>
+                        <p class="project-summary">Built an Android app that answers questions by retrieving relevant verses from all 114 surahs in the Ministry of Religious Affairs&#8217; Qur&#8217;an dataset.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Dart</li>
+                            <li class="language-badge">Python</li>
+                            <li>Flutter</li>
+                            <li>FastAPI</li>
+                            <li>Qdrant</li>
+                            <li>LangChain</li>
+                            <li>RAG</li>
+                            <li>Gemini</li>
+                            <li>Firebase</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                        </div>
+                    </div>
+                    <dl class="project-metrics">
+                        <div><dt>Indexed verses</dt><dd>6,236</dd></div>
+                        <div><dt>RAGAS answer relevancy</dt><dd>0.867</dd></div>
+                        <div><dt>Expert rating</dt><dd>3.8/4.0</dd></div>
+                    </dl>
+                </article>
+
+                <article class="project-card" data-category="ai web" data-project-description="AMIA uses Google Gemini and LangChain for agentic conversations, FAISS for vector retrieval, and Streamlit for the interface. Pandas supports data analysis alongside document retrieval." data-project-image="assets/images/agentic_medical.png">
+                    <img src="assets/images/agentic_medical.png" alt="Screenshot of Agentic Medical Assistant (AMIA)" loading="lazy" class="project-card-image">
+                    <div class="project-card-body">
+                        <p class="project-role">Full-stack Developer</p>
+                        <h3>Agentic Medical Assistant (AMIA)</h3>
+                        <p class="project-summary">Built a chatbot prototype that retrieves medical information and analyzes PDFs in Indonesian and English.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Python</li>
+                            <li>Streamlit</li>
+                            <li>LangChain</li>
+                            <li>Gemini</li>
+                            <li>FAISS</li>
+                            <li>Pandas</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://github.com/Almaghribiyya/Agentic-Medical" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="ai android" data-project-description="Authored the research proposal and technical documentation for the Simbelmawa-funded PKM-KC team. Wicara uses an LLM to provide personalized public speaking practice and was UPN Veteran Jakarta's sole PKM-KC finalist at the 37th PIMNAS.">
+                    <div class="project-card-body">
+                        <p class="project-role">Proposal &amp; Technical Writer</p>
+                        <h3>Wicara</h3>
+                        <p class="project-summary">Documented a Flutter prototype for public speaking practice. Finalist at the 37th PIMNAS.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Dart</li>
+                            <li>Flutter</li>
+                            <li>Large language models</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://doi.org/10.1109/ICIMCIS63449.2024.10957583" target="_blank" rel="noopener noreferrer" data-modal-link>Read Paper</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="android" data-project-description="The Book Archive and Highlight Library app included role-based access, book management, bookmarks, reading history, profiles, and light, dark, and system themes. It used Firebase Authentication, Cloud Firestore, Android Jetpack, Material Design 3, and Glide.">
+                    <div class="project-card-body">
+                        <p class="project-role">Project Manager &amp; Developer</p>
+                        <h3>BAHLIL</h3>
+                        <p class="project-summary">Managed a five-person team building a native Android library app with bookmarks, search, and reading history.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Java</li>
+                            <li>Android Jetpack</li>
+                            <li>Firebase</li>
+                            <li>Firestore</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://github.com/Almaghribiyya/BAHLIL" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="game" data-project-description="Players explore a dark forest, collect keys, and fight enemies that patrol, detect, and pursue them." data-project-image="assets/images/bladeoflumora.png">
+                    <img src="assets/images/bladeoflumora.png" alt="Screenshot of Blade of Lumora" loading="lazy" class="project-card-image">
+                    <div class="project-card-body">
+                        <p class="project-role">Game Development</p>
+                        <h3>Blade of Lumora</h3>
+                        <p class="project-summary">Built a Unity action platformer with combat and enemy AI in a dark forest.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">C#</li>
+                            <li>Unity</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://s1natraaa.itch.io/bladeoflumora" target="_blank" rel="noopener noreferrer" data-modal-link>Live Demo</a>
+                            <a href="https://github.com/Almaghribiyya/Blade-of-Lumora" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="security web" data-project-description="The web app demonstrates PBKDF2 key derivation with random salts and an interface for encrypting and decrypting text." data-project-image="assets/images/pbkdf2.png">
+                    <img src="assets/images/pbkdf2.png" alt="Screenshot of PBKDF2 CryptoSuite" loading="lazy" class="project-card-image">
+                    <div class="project-card-body">
+                        <p class="project-role">Web Development</p>
+                        <h3>PBKDF2 CryptoSuite</h3>
+                        <p class="project-summary">Built a browser demo that derives password-based keys for text encryption and decryption.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">JavaScript</li>
+                            <li>Node.js</li>
+                            <li>Tailwind CSS</li>
+                            <li>PBKDF2</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://pbkdf2-webapp.vercel.app/" target="_blank" rel="noopener noreferrer" data-modal-link>Live Demo</a>
+                            <a href="https://github.com/Almaghribiyya/pbkdf2-webapp" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="design" data-project-description="Created the design in Figma. TrashHero placed third at the FIK FAIR UI/UX Competition in 2023.">
+                    <div class="project-card-body">
+                        <p class="project-role">UI/UX Designer</p>
+                        <h3>TrashHero</h3>
+                        <p class="project-summary">Designed a community app concept that uses gamification to encourage cleaner neighborhoods.</p>
+                        <p class="project-outcome">3rd place &#183; FIK FAIR 2023</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li>Figma</li>
+                            <li>Prototyping</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="design" data-project-description="Worked with one teammate on wireframes, high-fidelity screens, and interactive prototypes with usability and accessibility in mind.">
+                    <div class="project-card-body">
+                        <p class="project-role">UI/UX Designer</p>
+                        <h3>The Coffee Cave</h3>
+                        <p class="project-summary">Designed a coffee shop website with digital payments for small businesses.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li>Wireframes</li>
+                            <li>UI/UX</li>
+                            <li>Prototyping</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="design" data-project-description="Worked with one teammate on accessible user flows, wireframes, high-fidelity screens, and interactive prototypes.">
+                    <div class="project-card-body">
+                        <p class="project-role">UI/UX Designer</p>
+                        <h3>WooDefender</h3>
+                        <p class="project-summary">Designed app flows for image watermarking and identifying edited images to address digital sexual violence.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li>User flows</li>
+                            <li>UI/UX</li>
+                            <li>Prototyping</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="web" data-project-description="The public repository includes the server and user model, with Express for HTTP routes and Sequelize for MySQL access.">
+                    <div class="project-card-body">
+                        <p class="project-role">Backend Development</p>
+                        <h3>Pustaka Digital</h3>
+                        <p class="project-summary">Built a Node.js backend that connects Express routes to MySQL through Sequelize.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">JavaScript</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>Sequelize</li>
+                            <li>MySQL</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://github.com/Almaghribiyya/pustaka-digital" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="data" data-project-description="Built the visualization with Python and Streamlit to explore the relationship between the three fields in a network dataset.">
+                    <div class="project-card-body">
+                        <p class="project-role">Data Visualization</p>
+                        <h3>Komdatjar</h3>
+                        <p class="project-summary">Visualized network traffic in 3D by source IP, label, and timestamp.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Python</li>
+                            <li>Streamlit</li>
+                            <li>Data visualization</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://github.com/Almaghribiyya/Komdatjar" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="software" data-project-description="The Java coursework project models coffee, non-coffee drinks, pastries, and orders for a caf&#233; cashier application.">
+                    <div class="project-card-body">
+                        <p class="project-role">Application Development</p>
+                        <h3>Coffee Shop Cashier System</h3>
+                        <p class="project-summary">Used object-oriented Java to model caf&#233; menu items and orders in a cashier application.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Java</li>
+                            <li>Object-oriented programming</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://github.com/Almaghribiyya/PBO-Project" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="security" data-project-description="The team implemented a password-based key derivation demonstration in Python and provided a Streamlit interface for encrypting and decrypting text.">
+                    <div class="project-card-body">
+                        <p class="project-role">Team Project</p>
+                        <h3>PBKDF2 in Python</h3>
+                        <p class="project-summary">Built a Streamlit demo of PBKDF2 key derivation and text encryption and decryption.</p>
+                        <ul class="project-stack" aria-label="Project technologies and methods">
+                            <li class="language-badge">Python</li>
+                            <li>Streamlit</li>
+                            <li>PBKDF2</li>
+                        </ul>
+                        <div class="project-actions">
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <a href="https://github.com/Almaghribiyya/KriptografiPBKDF2" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p id="project-empty" class="project-empty" role="status" hidden>No projects match your search and filter.</p>
+            <a href="https://github.com/Almaghribiyya?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-block text-emerald-700 font-medium underline mt-6">Browse All GitHub Repositories</a>
         </div>
     </section>
 
@@ -97,8 +384,9 @@
             <div class="flex flex-col md:flex-row">
                 <div class="md:w-1/2 mb-8 md:mb-0 pr-0 md:pr-8">
                     <h3 class="text-2xl font-semibold mb-4">Who I Am</h3>
-                    <p class="text-gray-600 mb-6">I'm an undergraduate Informatics student at National Development University "Veteran" Jakarta with strong interest in software engineering, AI implementation, and clean product delivery.</p>
-                    <p class="text-gray-600 mb-6">My current focus is turning technical ideas into polished experiences that are reliable, fast, and easy to understand.</p>
+                    <p class="text-gray-600 mb-6">I'm an Informatics graduate from Universitas Pembangunan Nasional Veteran Jakarta, based in Jakarta, Indonesia. My project experience spans software development, data science, large language models, and AI engineering.</p>
+                    <p class="text-gray-600 mb-6">I build applications that combine language models, document retrieval, and mobile or web interfaces. My projects include a Qur’an question-answering app and a chatbot prototype for retrieving medical information and analyzing PDFs.</p>
+                    <p class="text-gray-600 mb-6">Outside of coding, I enjoy Counter-Strike and spending time on Discord.</p>
                     <div class="flex space-x-4">
                         <a href="https://github.com/Almaghribiyya" target="_blank" rel="noopener noreferrer" class="text-gray-700" aria-label="GitHub Profile">
                             <i class="fab fa-github fa-2x"></i>
@@ -115,16 +403,17 @@
                     </div>
                 </div>
                 <div class="md:w-1/2">
-                    <h3 class="text-2xl font-semibold mb-4">My Education</h3>
+                    <h3 id="education" class="text-2xl font-semibold mb-4">My Education</h3>
                     <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
                         <div class="flex items-start mb-6">
                             <div class="bg-emerald-100 p-3 rounded-full mr-4">
                                 <i class="fas fa-graduation-cap text-emerald-700"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold">National Development University "Veteran" Jakarta</h4>
-                                <p class="text-gray-600">Bachelor of Informatics</p>
-                                <p class="text-gray-500 text-sm">2022 – Present</p>
+                                <h4 class="font-semibold">Universitas Pembangunan Nasional Veteran Jakarta</h4>
+                                <p class="text-gray-600">Bachelor of Informatics (S.Kom) · GPA 3.87/4.00</p>
+                                <p class="text-gray-500 text-sm">2022 – 2026</p>
+                                <p class="text-gray-600 text-sm mt-2"><strong>Relevant coursework:</strong> Programming, data structures and algorithms, object-oriented programming, artificial intelligence, data science, generative AI, UI/UX design, project management, microservices, and workflow automation.</p>
                             </div>
                         </div>
                             <div class="flex items-start">
@@ -143,29 +432,6 @@
         </div>
     </section>
 
-    <section class="py-16 bg-gray-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">Highlights</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <article class="highlight-card card-hover">
-                    <p class="highlight-number">6,236</p>
-                    <h3 class="text-lg font-semibold mb-2">Verses Indexed in Qur'an RAG</h3>
-                    <p class="text-gray-600">Built a retrieval pipeline over 114 surahs with semantic search and FastAPI backend.</p>
-                </article>
-                <article class="highlight-card card-hover">
-                    <p class="highlight-number">0.867</p>
-                    <h3 class="text-lg font-semibold mb-2">RAGAS Answer Relevancy</h3>
-                    <p class="text-gray-600">Validated generation quality with Context Precision 0.824 and Faithfulness 0.623.</p>
-                </article>
-                <article class="highlight-card card-hover">
-                    <p class="highlight-number">3.87</p>
-                    <h3 class="text-lg font-semibold mb-2">GPA (S.Kom)</h3>
-                    <p class="text-gray-600">Graduated from UPN Veteran Jakarta and represented campus at 37th PIMNAS.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <section id="experience" class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold mb-12 section-title">Experience</h2>
@@ -173,14 +439,15 @@
                 <div class="border-l-2 border-emerald-200 pl-8 ml-4 space-y-8">
                     <div class="relative timeline-item">
                         <div class="bg-white p-6 rounded-lg shadow-sm card-hover">
-                            <div class="flex justify-between items-start mb-2">
+                            <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
                                 <h3 class="text-xl font-semibold">Proposal & Technical Writer</h3>
-                                <span class="bg-emerald-100 text-emerald-800 text-xs font-medium px-2.5 py-0.5 rounded">March 2022 – March 2023</span>
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-medium px-2.5 py-0.5 rounded">March – September 2024</span>
                             </div>
                             <h4 class="text-lg font-medium text-gray-700 mb-3">Wicara Team - PIMNAS Finalist</h4>
                             <ul class="list-disc pl-5 text-gray-600 space-y-1">
-                                <li>Drafted systematic research proposals and formulated innovative ideas.</li>
-                                <li>Documented the technical aspects of application development.</li>
+                                <li>Authored the research proposal and technical documentation for the Simbelmawa-funded Student Creativity Program (PKM-KC).</li>
+                                <li>Documented a Flutter prototype that used a large language model to deliver personalized public speaking practice.</li>
+                                <li>Co-authored the resulting <a href="#publication-wicara" class="text-emerald-700 underline">Wicara conference paper</a>.</li>
                             </ul>
                         </div>
                     </div>
@@ -189,127 +456,34 @@
         </div>
     </section>
 
-    <section id="projects" class="py-16 bg-white">
+    <section id="publications" class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">Projects</h2>
-            <div class="projects-toolbar mb-8">
-                <div class="flex flex-wrap gap-2 mb-4" id="project-filters">
-                    <button class="filter-btn active" data-filter="all" type="button">All</button>
-                    <button class="filter-btn" data-filter="ai" type="button">AI</button>
-                    <button class="filter-btn" data-filter="game" type="button">Game</button>
-                    <button class="filter-btn" data-filter="security" type="button">Security</button>
-                </div>
-                <label for="project-search" class="sr-only">Search project</label>
-                <input id="project-search" type="text" placeholder="Search project title or tech stack..." class="project-search-input">
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-                
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col" 
-                     data-project-title="Blade of Lumora" 
-                     data-project-desc="Blade of Lumora is a 2D action platformer game built with Unity, featuring smooth combat mechanics, dark forest terrain & enemy AI. Players navigate through challenging environments while collecting keys and battling enemies." 
-                     data-project-tags="Game,Unity,C#"
-                     data-category="game"
-                     data-project-url="https://s1natraaa.itch.io/bladeoflumora"
-                     data-project-image="assets/images/bladeoflumora.png">
-                    
-                    <img src="assets/images/bladeoflumora.png" alt="Screenshot Blade of Lumora" class="project-card-image">
-                    
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Blade of Lumora</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">A 2D platformer-themed game.</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                            <a href="https://s1natraaa.itch.io/bladeoflumora" target="_blank" rel="noopener noreferrer" class="live-demo-btn text-slate-700 font-medium">Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col" 
-                     data-project-title="Agentic Medical" 
-                     data-project-desc="AMIA is a responsive medical chatbot prototype built as an agentic LLM + RAG system for disease information support using Python, Streamlit, and LangChain." 
-                     data-project-tags="AI,Python,Streamlit,LangChain,RAG"
-                     data-category="ai"
-                     data-project-url="#"
-                     data-project-image="assets/images/agentic_medical.png">
-                    
-                    <img src="assets/images/agentic_medical.png" alt="Screenshot New Project" class="project-card-image">
-                    
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">Agentic Medical</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">Responsive medical chatbot prototype built with an LLM + RAG approach.</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-gray-50 rounded-lg overflow-hidden shadow-sm card-hover flex flex-col" 
-                     data-project-title="PBKDF2 CryptoSuite" 
-                     data-project-desc="A modern web-based encryption toolkit powered by PBKDF2 (Password-Based Key Derivation Function 2), featuring secure password hashing, cryptographic salt generation, and user-friendly interface for data encryption and decryption." 
-                     data-project-tags="Security,Web,PBKDF2,Cryptography"
-                     data-category="security"
-                     data-project-url="https://pbkdf2-webapp.vercel.app/"
-                     data-project-image="assets/images/pbkdf2.png">
-                    
-                    <img src="assets/images/pbkdf2.png" alt="Screenshot New Project" class="project-card-image">
-                    
-                    <div class="p-6 flex flex-col flex-grow">
-                        <h3 class="text-xl font-semibold mb-2">PBKDF2 CryptoSuite</h3>
-                        <p class="text-gray-600 mb-4 flex-grow">A modern web-based encryption toolkit powered by PBKDF2 (Password-Based Key Derivation Function 2).</p>
-                        <div class="mt-auto flex justify-between items-center">
-                            <a href="#" class="view-details-btn text-emerald-700 font-medium">View Details</a>
-                            <a href="https://pbkdf2-webapp.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-demo-btn text-slate-700 font-medium">Live Demo</a>
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-
-            <div class="project-notes mt-12">
-                <h3 class="text-2xl font-semibold mb-4">Additional Project Experience</h3>
-                <p class="text-gray-600 mb-6">Projects below are documented in my CV and include measurable outcomes, but currently have no public live demo and/or no final public screenshots.</p>
-
-                <div class="project-note-item">
-                    <h4 class="text-lg font-semibold">RAG-Based Al-Qur'an Question Answering System (Thesis)</h4>
-                    <p class="text-gray-600 mt-2">Built an end-to-end Android QA app using Flutter, FastAPI, Qdrant, LangChain, and Gemini 2.5 Flash with Firebase integration.</p>
-                    <p class="text-sm text-gray-500 mt-2"><strong>Metrics:</strong> 6,236 indexed verses from 114 surahs, RAGAS Context Precision 0.824, Answer Relevancy 0.867, Faithfulness 0.623, PSSUQ 1.53, Expert Rating 3.8/4.0.</p>
-                </div>
-
-                <div class="project-note-item">
-                    <h4 class="text-lg font-semibold">BAHLIL (Book Archive and Highlight Library)</h4>
-                    <p class="text-gray-600 mt-2">Served as Project Manager and Developer in a 5-student team delivering a native Android archive application.</p>
-                    <p class="text-sm text-gray-500 mt-2"><strong>Scope:</strong> Role-based auth, book CRUD, search, bookmarks, reading history, profile management, and light/dark/system themes.</p>
-                </div>
-
-                <div class="project-note-item">
-                    <h4 class="text-lg font-semibold">TrashHero</h4>
-                    <p class="text-gray-600 mt-2">Designed a gamified community app concept to encourage environmental cleanliness.</p>
-                    <p class="text-sm text-gray-500 mt-2"><strong>Achievement:</strong> 3rd Place, FIK FAIR UI/UX Competition 2023.</p>
-                </div>
-
-                <div class="project-note-item">
-                    <h4 class="text-lg font-semibold">The Coffee Cave</h4>
-                    <p class="text-gray-600 mt-2">Designed web UI/UX for a coffee shop platform integrating digital payments to support MSMEs and SDGs-related goals.</p>
-                    <p class="text-sm text-gray-500 mt-2"><strong>Contribution:</strong> Low-fidelity wireframes, high-fidelity screens, and interactive prototypes.</p>
-                </div>
-
-                <div class="project-note-item">
-                    <h4 class="text-lg font-semibold">WooDefender</h4>
-                    <p class="text-gray-600 mt-2">Designed mobile UI/UX for an app addressing digital sexual violence through image watermarking and edited-image classification.</p>
-                    <p class="text-sm text-gray-500 mt-2"><strong>Contribution:</strong> User-centered flow design, wireframes, high-fidelity prototypes.</p>
-                </div>
+            <h2 class="text-3xl font-bold mb-12 section-title">Research Publications</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <article id="publication-wicara" class="bg-white p-6 rounded-lg shadow-sm flex flex-col">
+                    <p class="text-sm font-medium text-gray-600 mb-2">Co-author · IEEE ICIMCIS 2024</p>
+                    <h3 class="text-xl font-semibold mb-2">Wicara: Efforts to Reduce the Fear of Public Speaking for Glossophobia Sufferers Using a Mobile Application Prototype Based on Large Language Model</h3>
+                    <p class="text-gray-600 mb-4 flex-grow">Research on an LLM-powered mobile prototype for public speaking practice.</p>
+                    <a href="https://doi.org/10.1109/ICIMCIS63449.2024.10957583" target="_blank" rel="noopener noreferrer" class="self-start text-emerald-700 font-medium underline">Read the Wicara Paper</a>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-sm flex flex-col">
+                    <p class="text-sm font-medium text-gray-600 mb-2">Co-author · Informatik: Jurnal Ilmu Komputer, 2024</p>
+                    <h3 lang="id" class="text-xl font-semibold mb-2">Analisis Etika dan Dampak Penggunaan Sistem Pengenalan Wajah untuk Manajemen Kehadiran di Lingkungan Sekolah</h3>
+                    <p class="text-gray-600 mb-4 flex-grow">A systematic literature review of the ethical, privacy, and security implications of using facial recognition for school attendance.</p>
+                    <a href="https://ejournal.upnvj.ac.id/informatik/article/view/8093" target="_blank" rel="noopener noreferrer" class="self-start text-emerald-700 font-medium underline">Read the Facial Recognition Paper</a>
+                </article>
             </div>
         </div>
     </section>
-    
-    <section id="skills" class="py-16 bg-gray-50">
+
+    <section id="skills" class="py-16 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold mb-12 section-title">Skills</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-code text-emerald-700 mr-3"></i> Programming & Languages</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Python</span> <span class="skill-tag">Dart</span> <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Python</span> <span class="skill-tag">Dart</span> <span class="skill-tag">JavaScript</span> <span class="skill-tag">Java</span> <span class="skill-tag">C#</span>
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
@@ -317,14 +491,28 @@
                     <div class="flex flex-wrap gap-2">
                         <span class="skill-tag">LangChain</span> <span class="skill-tag">RAG</span> <span class="skill-tag">Google Gemini API</span>
                         <span class="skill-tag">Multilingual-E5 Embeddings</span> <span class="skill-tag">Generative AI</span> <span class="skill-tag">Qdrant</span>
+                        <span class="skill-tag">ML Pipelines</span> <span class="skill-tag">LangGraph</span> <span class="skill-tag">Hugging Face</span>
+                        <span class="skill-tag">PyTorch</span> <span class="skill-tag">TensorFlow</span> <span class="skill-tag">scikit-learn</span> <span class="skill-tag">FAISS</span> <span class="skill-tag">Pandas</span>
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-toolbox text-emerald-700 mr-3"></i> Frameworks & Tools</h3>
                     <div class="flex flex-wrap gap-2">
                         <span class="skill-tag">FastAPI</span> <span class="skill-tag">Flutter</span> <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">Git</span> <span class="skill-tag">Docker</span> <span class="skill-tag">Postman</span>
-                        <span class="skill-tag">Figma</span> <span class="skill-tag">Supabase</span> <span class="skill-tag">MySQL</span> <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Node.js</span> <span class="skill-tag">Streamlit</span> <span class="skill-tag">Unity</span> <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Postman</span> <span class="skill-tag">npm</span> <span class="skill-tag">pytest</span> <span class="skill-tag">JWT</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-database text-emerald-700 mr-3"></i> Databases &amp; Messaging</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">Supabase</span> <span class="skill-tag">MySQL</span> <span class="skill-tag">MongoDB</span> <span class="skill-tag">PostgreSQL</span> <span class="skill-tag">RabbitMQ</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-server text-emerald-700 mr-3"></i> DevOps</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">Git</span> <span class="skill-tag">Docker</span> <span class="skill-tag">Docker Compose</span> <span class="skill-tag">Kubernetes</span> <span class="skill-tag">CI/CD</span> <span class="skill-tag">ngrok</span>
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
@@ -332,25 +520,50 @@
                     <h4 class="font-medium">Indonesian: <span class="skill-tag">Native</span></h4>
                     <h4 class="font-medium mt-2">English: <span class="skill-tag">Intermediate</span></h4>
                 </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-laptop-code text-emerald-700 mr-3" aria-hidden="true"></i> Editors &amp; IDEs</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">Visual Studio Code</span> <span class="skill-tag">Visual Studio</span> <span class="skill-tag">Zed</span>
+                        <span class="skill-tag">IntelliJ IDEA (JetBrains)</span> <span class="skill-tag">Android Studio</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-graduation-cap text-emerald-700 mr-3" aria-hidden="true"></i> Learning Platforms</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">Udemy</span> <span class="skill-tag">W3Schools</span> <span class="skill-tag">Progate</span>
+                        <span class="skill-tag">Coursera</span> <span class="skill-tag">freeCodeCamp</span> <span class="skill-tag">HackerRank</span>
+                    </div>
+                </div>
             </div>
+            <article class="bg-white p-6 rounded-lg shadow-sm mt-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center"><i class="fab fa-github text-emerald-700 mr-3" aria-hidden="true"></i> GitHub Activity</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <img src="https://raw.githubusercontent.com/Almaghribiyya/Almaghribiyya/stats-output/stats.svg" alt="GitHub activity summary for Almaghribiyya" width="467" height="195" loading="lazy" class="w-full h-auto">
+                    <img src="https://raw.githubusercontent.com/Almaghribiyya/Almaghribiyya/languages-output/languages.svg" alt="Language breakdown across Almaghribiyya's GitHub repositories" width="320" height="135" loading="lazy" class="w-full h-auto">
+                </div>
+                <a href="https://github.com/Almaghribiyya" target="_blank" rel="noopener noreferrer" class="inline-block text-emerald-700 font-medium underline mt-4">View Activity on GitHub</a>
+            </article>
         </div>
     </section>
 
-    <section class="py-16 bg-white">
+    <section class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 class="text-3xl font-bold mb-12 section-title">Achievements</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="bg-gray-50 p-6 rounded-lg shadow-sm card-hover">
                     <h3 class="text-xl font-semibold mb-1">3rd Place, UI/UX Competition</h3>
-                    <p class="text-gray-700">FIKFAIR 2023</p>
+                    <p class="text-sm text-gray-600 mb-2"><time datetime="2023-09-18">18 September 2023</time></p>
+                    <p class="text-gray-700">Recognized for TrashHero at FIK FAIR 2023, organized by BEM FIK UPNVJ.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-lg shadow-sm card-hover">
                     <h3 class="text-xl font-semibold mb-1">PIMNAS Finalist</h3>
-                    <p class="text-gray-700">Student Creativity Program (PKM-KC)</p>
+                    <p class="text-sm text-gray-600 mb-2"><time datetime="2024-10-14">14</time>–<time datetime="2024-10-19">19 October 2024</time></p>
+                    <p class="text-gray-700">Represented UPN Veteran Jakarta at the 37th National Student Scientific Week with Wicara in the PKM-KC category.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-lg shadow-sm card-hover">
                     <h3 class="text-xl font-semibold mb-1">Honorable Mention</h3>
-                    <p class="text-gray-700">Rector of Universitas Pembangunan Nasional "Veteran" Jakarta</p>
+                    <p class="text-sm text-gray-600 mb-2"><time datetime="2025-01-23">23 January 2025</time></p>
+                    <p class="text-gray-700">Awarded by the Rector of UPN Veteran Jakarta for representing the university as its sole PKM-KC finalist team.</p>
                 </div>
             </div>
         </div>
@@ -362,7 +575,7 @@
             Interested in working together?
         </h2>
         <p class="text-lg text-slate-300 mt-4 mb-8">
-            Reach me directly through LinkedIn for opportunities and collaborations.
+            Get in touch on LinkedIn to discuss roles or projects in software development and AI engineering.
         </p>
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
             <a href="https://www.linkedin.com/in/muhammad-rezka-al-maghribi-a04299284/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3 bg-white text-slate-900 font-semibold rounded-lg shadow-md hover:bg-gray-100 transition duration-300">
@@ -377,7 +590,7 @@
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
                     <a href="#home" class="text-xl font-bold gradient-text">Rezka Al Maghribi</a>
-                    <p class="text-gray-400 mt-2">Informatics Student & Developer</p>
+                    <p class="text-gray-400 mt-2">Informatics Graduate & Developer</p>
                 </div>
                 <div class="flex space-x-6">
                     <a href="https://github.com/Almaghribiyya" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white" aria-label="GitHub">
@@ -396,31 +609,26 @@
             </div>
             <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
                 <p>© <span id="current-year"></span> Muhammad Rezka Al Maghribi. All rights reserved.</p>
-                <p class="text-xs mt-2">Animation asset: OpenMoji (CC BY-SA 4.0).</p>
             </div>
         </div>
     </footer>
 
-    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl transform transition-all duration-300 scale-95 opacity-0">
-            <div class="p-6">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 id="modal-title" class="text-2xl font-bold gradient-text"></h3>
-                    <button id="modal-close-btn" class="text-gray-500 hover:text-gray-800" aria-label="Close modal">
-                        <i class="fas fa-times fa-lg"></i>
-                    </button>
-                </div>
-                <div class="modal-image-container mb-4">
-                    <img id="modal-image" src="" alt="Project Screenshot" class="w-full h-auto rounded-md object-contain">
-                </div>
-                <p id="modal-desc" class="text-gray-600 mb-4"></p>
-                <div class="flex flex-wrap gap-2" id="modal-tags"></div>
-                <div class="flex gap-4 mt-6" id="modal-buttons">
-                </div>
-            </div>
+    <dialog id="project-modal" aria-labelledby="modal-title">
+        <div class="flex justify-between items-start gap-3 mb-4">
+            <h2 id="modal-title" class="text-2xl font-bold"></h2>
+            <form method="dialog">
+                <button type="submit" class="modal-button view-details" autofocus>Close</button>
+            </form>
         </div>
-    </div>
+        <div class="modal-image-container mb-4" hidden>
+            <img id="modal-image" alt="" class="w-full h-auto object-contain">
+        </div>
+        <p id="modal-desc" class="text-gray-600 mb-4"></p>
+        <ul class="project-stack" id="modal-tags" aria-label="Project technologies and methods"></ul>
+        <div class="flex flex-wrap gap-4 mt-6" id="modal-buttons" hidden></div>
+    </dialog>
     
     <script src="assets/js/script.js"></script>
 </body>
 </html>
+<!--  -->

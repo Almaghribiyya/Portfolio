@@ -5,30 +5,174 @@ document.addEventListener('DOMContentLoaded', function() {
     const mobileMenu = document.getElementById('mobile-menu');
     if(menuBtn && mobileMenu) {
         menuBtn.addEventListener('click', function() {
-            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isHidden));
         });
     }
 
-    // Smooth scrolling for all anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            // Hanya jalankan smooth scroll untuk internal links, bukan untuk link kosong seperti href="#"
-            if (href.length > 1) {
-                e.preventDefault();
-                const targetElement = document.querySelector(href);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80, // Offset untuk fixed navbar
-                        behavior: 'smooth'
-                    });
-                    // Tutup mobile menu setelah link diklik
-                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const ladderStart = document.querySelector('.ladder-start');
+    const ladder = document.querySelector('.site-ladder');
+    const ladderNavigation = document.querySelector('.ladder-navigation');
+    const ladderChat = document.querySelector('.ladder-chat');
+    const ladderMenu = document.getElementById('ladder-menu');
+    let menuPinned = false;
+    let menuCloseTimer;
+
+    function closeLadderMenu() {
+        clearTimeout(menuCloseTimer);
+        menuPinned = false;
+        if (ladderMenu && ladderChat) {
+            ladderMenu.hidden = true;
+            ladderChat.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    if (ladderNavigation && ladderChat && ladderMenu) {
+        function openLadderMenu() {
+            clearTimeout(menuCloseTimer);
+            if (!ladderMenu.hidden) return;
+            ladderMenu.hidden = false;
+            ladderChat.setAttribute('aria-expanded', 'true');
+
+            const triggerTop = ladderChat.getBoundingClientRect().top;
+            const menuHeight = ladderMenu.offsetHeight;
+            ladderMenu.classList.toggle('opens-up', triggerTop + menuHeight > window.innerHeight - 8 && triggerTop > menuHeight);
+        }
+
+        ladderNavigation.addEventListener('pointerenter', (event) => {
+            if (event.pointerType === 'mouse' && !ladder?.classList.contains('is-climbing')) {
+                openLadderMenu();
             }
+        });
+        ladderNavigation.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'mouse' && !menuPinned && !ladderMenu.contains(document.activeElement)) {
+                menuCloseTimer = setTimeout(closeLadderMenu, 160);
+            }
+        });
+        ladderChat.addEventListener('click', (event) => {
+            if (menuPinned || (event.detail === 0 && !ladderMenu.hidden)) {
+                closeLadderMenu();
+            } else {
+                menuPinned = true;
+                openLadderMenu();
+            }
+        });
+        ladderNavigation.addEventListener('focusout', (event) => {
+            if (!ladderNavigation.contains(event.relatedTarget)) closeLadderMenu();
+        });
+        document.addEventListener('pointerdown', (event) => {
+            if (!ladderNavigation.contains(event.target)) closeLadderMenu();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !ladderMenu.hidden) {
+                if (ladderNavigation.contains(document.activeElement)) ladderChat.focus({ preventScroll: true });
+                closeLadderMenu();
+            }
+        });
+    }
+
+    // Match the character's position to the page position between section headings.
+    if (ladder && ladderMenu && ladderStart) {
+        const student = ladder.querySelector('.ladder-student');
+        const destinations = [...ladderMenu.querySelectorAll('a[href^="#"]')]
+            .map((link) => document.getElementById(link.hash.slice(1)))
+            .filter(Boolean);
+        let stops = [];
+        let studentTravel;
+        let frame;
+        let idleTimer;
+
+        function placeStudent() {
+            const scroll = Math.max(0, window.scrollY);
+            const nextIndex = stops.findIndex((stop) => stop.scroll > scroll);
+            let position = stops[stops.length - 1].travel;
+
+            if (nextIndex > 0) {
+                const previous = stops[nextIndex - 1];
+                const next = stops[nextIndex];
+                const progress = (scroll - previous.scroll) / (next.scroll - previous.scroll);
+                position = previous.travel + (next.travel - previous.travel) * progress;
+            }
+
+            if (position === studentTravel) return false;
+            studentTravel = position;
+            ladder.style.setProperty('--student-travel', position + 'px');
+            return true;
+        }
+
+        function measureLadder() {
+            const pageY = (element) => {
+                let top = 0;
+                for (let parent = element; parent; parent = parent.offsetParent) {
+                    top += parent.offsetTop;
+                }
+                return top;
+            };
+            const firstRung = pageY(ladderStart) + ladderStart.offsetHeight;
+            const scrollPadding = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+            const maxScroll = Math.max(0, document.body.offsetHeight - window.innerHeight);
+            const studentHeight = student.getBoundingClientRect().height;
+
+            stops = [{ scroll: 0, travel: 0 }, ...destinations.map((target) => {
+                const heading = target.querySelector('h1, h2, h3') || target;
+                return {
+                    scroll: Math.min(maxScroll, Math.max(0, pageY(target) - scrollPadding)),
+                    travel: Math.max(0, pageY(heading) - firstRung),
+                };
+            })];
+
+            ladder.style.top = firstRung + 'px';
+            ladder.style.height = stops[stops.length - 1].travel + studentHeight + 'px';
+            placeStudent();
+        }
+
+        document.body.classList.add('has-site-ladder');
+        ladder.hidden = false;
+        measureLadder();
+
+        window.addEventListener('scroll', () => {
+            if (frame !== undefined) return;
+            frame = requestAnimationFrame(() => {
+                frame = undefined;
+                if (placeStudent() && !reducedMotion.matches) {
+                    ladder.classList.add('is-climbing');
+                    clearTimeout(idleTimer);
+                    idleTimer = setTimeout(() => ladder.classList.remove('is-climbing'), 160);
+                }
+            });
+        }, { passive: true });
+        window.addEventListener('resize', measureLadder);
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(measureLadder);
+            observer.observe(document.body);
+            observer.observe(ladderStart);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (event) => {
+            const target = document.getElementById(anchor.hash.slice(1));
+            if (!target || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+            }
+
+            event.preventDefault();
+            closeLadderMenu();
+            mobileMenu?.classList.add('hidden');
+            menuBtn?.setAttribute('aria-expanded', 'false');
+            if (location.hash !== anchor.hash) {
+                history.pushState(null, '', anchor.hash);
+            }
+
+            ladderMenu?.querySelector('.is-selected')?.classList.remove('is-selected');
+            [...(ladderMenu?.querySelectorAll('a') || [])]
+                .find((link) => link.hash === anchor.hash)?.classList.add('is-selected');
+
+            const heading = target.querySelector('h1, h2, h3') || target;
+            heading.setAttribute('tabindex', '-1');
+            heading.focus({ preventScroll: true });
+            target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
         });
     });
 
@@ -50,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // IntersectionObserver for animations on scroll
     const animatedElements = document.querySelectorAll('.card-hover, .timeline-item');
-    if ("IntersectionObserver" in window) {
+    if (!reducedMotion.matches && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -69,141 +213,96 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Project Modal Logic
+    // Use the visible card title and technology badges in both search and details.
+    const projectCards = [...document.querySelectorAll('#projects-grid .project-card')];
     const modal = document.getElementById('project-modal');
-    const modalCloseBtn = document.getElementById('modal-close-btn');
-    const viewDetailsBtns = document.querySelectorAll('.view-details-btn');
-    
-    if (modal && modalCloseBtn && viewDetailsBtns.length > 0) {
+    if (modal) {
         const modalTitle = document.getElementById('modal-title');
         const modalDesc = document.getElementById('modal-desc');
-        const modalImage = document.getElementById('modal-image'); 
-        const tagsContainer = document.getElementById('modal-tags');
-        const modalButtonsContainer = document.getElementById('modal-buttons');
+        const modalImage = document.getElementById('modal-image');
+        const modalTags = document.getElementById('modal-tags');
+        const modalButtons = document.getElementById('modal-buttons');
 
-        viewDetailsBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault(); // Mencegah link '#' menggulir ke atas halaman
-
-                const projectCard = btn.closest('.card-hover');
-                const { projectTitle, projectDesc, projectTags, projectUrl, projectImage } = projectCard.dataset;
-
-                modalTitle.textContent = projectTitle;
-                modalDesc.textContent = projectDesc;
-                
-                if (projectImage) {
-                    modalImage.src = projectImage;
-                    modalImage.alt = `Screenshot ${projectTitle}`;
-                    modalImage.style.display = 'block'; 
+        projectCards.forEach((card) => {
+            card.querySelector('.view-details-btn').addEventListener('click', () => {
+                const title = card.querySelector('h3').textContent;
+                const image = card.querySelector('.project-card-image');
+                modalTitle.textContent = title;
+                modalDesc.textContent = card.dataset.projectDescription;
+                modalImage.parentElement.hidden = !image;
+                if (image) {
+                    modalImage.src = image.src;
+                    modalImage.alt = image.alt;
                 } else {
-                    modalImage.style.display = 'none'; 
+                    modalImage.removeAttribute('src');
+                    modalImage.alt = '';
                 }
 
-                tagsContainer.innerHTML = '';
-                projectTags.split(',').forEach(tag => {
-                    const tagEl = document.createElement('span');
-                    tagEl.className = 'skill-tag'; // Menggunakan kelas skill-tag yang sudah ada
-                    tagEl.textContent = tag.trim();
-                    tagsContainer.appendChild(tagEl);
+                const tags = card.querySelectorAll('.project-stack li');
+                modalTags.replaceChildren(...[...tags].map((tag) => tag.cloneNode(true)));
+                const links = [...card.querySelectorAll('[data-modal-link]')].map((link) => {
+                    const copy = link.cloneNode(true);
+                    copy.classList.add('modal-button', 'live-demo');
+                    return copy;
                 });
+                modalButtons.replaceChildren(...links);
+                modalButtons.hidden = links.length === 0;
 
-                modalButtonsContainer.innerHTML = ''; 
-
-                const closeBtn = document.createElement('button');
-                closeBtn.className = 'modal-button view-details';
-                closeBtn.textContent = 'Close';
-                closeBtn.addEventListener('click', closeModal);
-                modalButtonsContainer.appendChild(closeBtn);
-
-                if (projectUrl && projectUrl !== '#') {
-                    const liveDemoBtn = document.createElement('a');
-                    liveDemoBtn.href = projectUrl;
-                    liveDemoBtn.target = '_blank';
-                    liveDemoBtn.rel = 'noopener noreferrer';
-                    liveDemoBtn.className = 'modal-button live-demo';
-                    liveDemoBtn.textContent = 'Live Demo';
-                    modalButtonsContainer.appendChild(liveDemoBtn);
-                }
-                
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                setTimeout(() => {
-                    const modalContent = modal.querySelector('.transform');
-                    modalContent.classList.remove('scale-95', 'opacity-0');
-                    modalContent.classList.add('scale-100', 'opacity-100');
-                }, 10);
+                modal.showModal();
             });
         });
 
-        function closeModal() {
-            const modalContent = modal.querySelector('.transform');
-            modalContent.classList.remove('scale-100', 'opacity-100');
-            modalContent.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                modal.classList.remove('flex');
-                modal.classList.add('hidden');
-            }, 300);
-        }
-
-        modalCloseBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeModal();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('flex')) {
-                closeModal();
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                const bounds = modal.getBoundingClientRect();
+                if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                    event.clientY < bounds.top || event.clientY > bounds.bottom) {
+                    modal.close();
+                }
             }
         });
     }
 
-    // Project filtering and search
-    const projectGrid = document.getElementById('projects-grid');
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectSearch = document.getElementById('project-search');
+    const projectEmpty = document.getElementById('project-empty');
+    const normalizeSearch = (value) => value.toLowerCase().replace(/['\u2019]/g, '').trim();
     let activeFilter = 'all';
 
     function filterProjects() {
-        if (!projectGrid) return;
-        const cards = projectGrid.querySelectorAll('.card-hover');
-        const searchTerm = projectSearch ? projectSearch.value.toLowerCase().trim() : '';
+        const terms = normalizeSearch(projectSearch.value).split(/\s+/);
+        let matchCount = 0;
 
-        cards.forEach((card) => {
-            const category = (card.dataset.category || '').toLowerCase();
-            const title = (card.dataset.projectTitle || '').toLowerCase();
-            const tags = (card.dataset.projectTags || '').toLowerCase();
-
-            const matchCategory = activeFilter === 'all' || category === activeFilter;
-            const matchSearch = searchTerm.length === 0 || title.includes(searchTerm) || tags.includes(searchTerm);
-
-            if (matchCategory && matchSearch) {
-                card.classList.remove('project-hidden');
-            } else {
-                card.classList.add('project-hidden');
-            }
+        projectCards.forEach((card) => {
+            const categoryMatches = activeFilter === 'all' || card.dataset.category.split(' ').includes(activeFilter);
+            const title = card.querySelector('h3').textContent;
+            const tags = [...card.querySelectorAll('.project-stack li')].map((tag) => tag.textContent).join(' ');
+            const searchText = normalizeSearch(title + ' ' + tags);
+            const matches = categoryMatches && terms.every((term) => searchText.includes(term));
+            card.classList.toggle('project-hidden', !matches);
+            matchCount += Number(matches);
         });
+        projectEmpty.hidden = matchCount !== 0;
     }
 
-    if (filterBtns.length > 0) {
+    if (projectSearch && projectEmpty) {
         filterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach((item) => item.classList.remove('active'));
-                btn.classList.add('active');
-                activeFilter = btn.dataset.filter || 'all';
+                filterBtns.forEach((item) => {
+                    item.classList.toggle('active', item === btn);
+                    item.setAttribute('aria-pressed', String(item === btn));
+                });
+                activeFilter = btn.dataset.filter;
                 filterProjects();
             });
         });
-    }
-
-    if (projectSearch) {
         projectSearch.addEventListener('input', filterProjects);
+        filterProjects();
     }
 
     // Combined On Scroll Functions
-    const nav = document.querySelector('nav');
-    const sections = document.querySelectorAll('section');
+    const nav = document.querySelector('.nav-shell');
+    const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
     if (nav && sections.length > 0 && navLinks.length > 0) {
