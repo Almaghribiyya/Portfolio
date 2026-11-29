@@ -12,13 +12,13 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Muhammad Rezka Al Maghribi | Portfolio">
     <meta property="og:description" content="Informatics graduate focused on software development, data science, and AI engineering.">
-    <meta property="og:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/foto_profil.jpg"> 
+    <meta property="og:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/Foto%20Wisuda%20Final.jpeg">
     <meta property="og:url" content="https://almaghribiyya-portfolio.vercel.app/">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Muhammad Rezka Al Maghribi | Portfolio">
     <meta name="twitter:description" content="Informatics graduate focused on software development, data science, and AI engineering.">
-    <meta name="twitter:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/foto_profil.jpg">
+    <meta name="twitter:image" content="https://almaghribiyya-portfolio.vercel.app/assets/images/Foto%20Wisuda%20Final.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +71,9 @@
         <div class="hero-layout max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div>
                 <div class="hero-identity mb-5">
-                    <img src="assets/images/foto_profil.jpg" alt="Rezka Al Maghribi" width="64" height="64" class="hero-portrait">
+                    <span class="hero-portrait">
+                        <img src="assets/images/Foto%20Wisuda%20Final.jpeg" alt="Portrait of Rezka Al Maghribi" width="1600" height="1194">
+                    </span>
                     <p>Informatics graduate · Jakarta, Indonesia</p>
                 </div>
                 <h1 class="hero-title mb-3">Rezka Al Maghribi</h1>
@@ -79,6 +81,7 @@
                 <p class="hero-summary mb-4 md:mb-6">For my thesis, I built an Android app that answers questions about the Qur’an using retrieval-augmented generation (RAG) and 6,236 verses from Indonesia’s Ministry of Religious Affairs.</p>
                 <div class="flex flex-wrap items-center gap-4">
                     <a href="#projects" class="hero-project-link">View Projects</a>
+                    <a href="assets/Muhammad%20Rezka%20Al%20Maghribi.pdf" download class="hero-cv-link">Download CV</a>
                     <a href="#cta" class="hero-contact-link">Get in Touch</a>
                 </div>
                 <p class="hero-availability mt-3 md:mt-5">Open to full-time roles, internships, and freelance work</p>
@@ -101,8 +104,9 @@
                 <span class="student-arm student-arm-right"></span>
             </div>
             <div class="ladder-navigation">
-                <button class="ladder-chat" type="button" aria-label="Explore portfolio sections" aria-controls="ladder-menu" aria-expanded="false">
+                <button class="ladder-chat" type="button" aria-label="Explore sections" aria-controls="ladder-menu" aria-expanded="false">
                     <span class="ladder-chat-icon" aria-hidden="true"></span>
+                    <span class="ladder-chat-tooltip" aria-hidden="true">Explore sections</span>
                 </button>
                 <nav id="ladder-menu" class="ladder-menu" aria-label="Explore the portfolio" hidden>
                     <a href="#projects">Projects</a>
@@ -135,7 +139,7 @@
                 <input id="project-search" type="search" placeholder="Search projects or technologies" class="project-search-input">
             </div>
             <div class="projects-grid" id="projects-grid">
-                <article class="project-card project-featured" data-category="ai android" data-project-description="Built the Flutter Android app and FastAPI backend. Qdrant used HNSW indexing and 768-dimensional multilingual-e5-base embeddings to retrieve verses. LangChain coordinated retrieval and generation with Gemini 2.5 Flash, and Firebase handled authentication and storage. The evaluation measured RAGAS context precision (0.824), answer relevancy (0.867), faithfulness (0.623), PSSUQ usability (1.53), and an expert rating of 3.8/4.0.">
+                <article class="project-card project-featured" data-category="ai android" data-case-study="quran-case-study" data-project-description="For my thesis, I built an Android app that uses retrieval-augmented generation to answer questions about the Qur’an. I developed the Flutter interface and FastAPI backend, and used Firebase for authentication and storage.">
                     <div class="project-card-body">
                         <p class="project-role">Thesis &#183; Full-stack Developer</p>
                         <h3>Qur&#8217;an Question Answering System</h3>
@@ -152,7 +156,7 @@
                             <li>Firebase</li>
                         </ul>
                         <div class="project-actions">
-                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Case Study</button>
                         </div>
                     </div>
                     <dl class="project-metrics">
@@ -575,13 +579,17 @@
             Interested in working together?
         </h2>
         <p class="text-lg text-slate-300 mt-4 mb-8">
-            Get in touch on LinkedIn to discuss roles or projects in software development and AI engineering.
+            Get in touch to discuss roles or projects in software development and AI engineering.
         </p>
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
             <a href="https://www.linkedin.com/in/muhammad-rezka-al-maghribi-a04299284/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3 bg-white text-slate-900 font-semibold rounded-lg shadow-md hover:bg-gray-100 transition duration-300">
                 Connect on LinkedIn
             </a>
+            <a href="mailto:rezkaalmamuhammad@gmail.com" class="w-full sm:w-auto px-8 py-3 border border-slate-400 text-white font-semibold rounded-lg hover:bg-slate-800">
+                Email Me
+            </a>
         </div>
+        <a href="#home" class="identity-bubble mt-7"><span aria-hidden="true">&uarr;</span> Back to profile</a>
     </div>
     </section>
 
@@ -624,6 +632,23 @@
             <img id="modal-image" alt="" class="w-full h-auto object-contain">
         </div>
         <p id="modal-desc" class="text-gray-600 mb-4"></p>
+        <div id="quran-case-study" class="case-study" hidden>
+            <h3>From question to answer</h3>
+            <ol class="case-study-flow">
+                <li><strong>Ask</strong><span>The user asks a question in the Flutter app. FastAPI receives the query.</span></li>
+                <li><strong>Retrieve</strong><span>Qdrant searches 6,236 verses from 114 surahs using multilingual-e5-base embeddings and an HNSW index.</span></li>
+                <li><strong>Generate</strong><span>LangChain passes the retrieved verses to Gemini 2.5 Flash as context for the answer.</span></li>
+            </ol>
+            <h3>Evaluation</h3>
+            <dl class="case-study-results">
+                <div><dt>Answer relevancy</dt><dd>0.867</dd></div>
+                <div><dt>Context precision</dt><dd>0.824</dd></div>
+                <div><dt>Faithfulness</dt><dd>0.623</dd></div>
+                <div><dt>PSSUQ usability</dt><dd>1.53</dd></div>
+                <div><dt>Expert rating</dt><dd>3.8/4.0</dd></div>
+            </dl>
+            <p>Faithfulness was the lowest of the three RAGAS scores. A next step is to review which claims in generated answers lack support from the retrieved verses.</p>
+        </div>
         <ul class="project-stack" id="modal-tags" aria-label="Project technologies and methods"></ul>
         <div class="flex flex-wrap gap-4 mt-6" id="modal-buttons" hidden></div>
     </dialog>

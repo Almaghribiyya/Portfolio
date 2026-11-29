@@ -172,7 +172,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const heading = target.querySelector('h1, h2, h3') || target;
             heading.setAttribute('tabindex', '-1');
             heading.focus({ preventScroll: true });
-            target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+            const behavior = reducedMotion.matches ? 'auto' : 'smooth';
+            if (target.id === 'home') {
+                window.scrollTo({ top: 0, behavior });
+            } else {
+                target.scrollIntoView({ behavior });
+            }
         });
     });
 
@@ -222,6 +227,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalImage = document.getElementById('modal-image');
         const modalTags = document.getElementById('modal-tags');
         const modalButtons = document.getElementById('modal-buttons');
+        const caseStudy = document.getElementById('quran-case-study');
 
         projectCards.forEach((card) => {
             card.querySelector('.view-details-btn').addEventListener('click', () => {
@@ -229,6 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const image = card.querySelector('.project-card-image');
                 modalTitle.textContent = title;
                 modalDesc.textContent = card.dataset.projectDescription;
+                caseStudy.hidden = card.dataset.caseStudy !== caseStudy.id;
                 modalImage.parentElement.hidden = !image;
                 if (image) {
                     modalImage.src = image.src;

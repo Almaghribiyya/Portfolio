@@ -105,12 +105,21 @@ html {
 }
 
 .hero-portrait {
-    width: 4rem;
-    height: 4rem;
+    width: 4.75rem;
+    height: 4.75rem;
     flex: 0 0 auto;
     border: 2px solid #bde4c9;
     border-radius: 50%;
+    overflow: hidden;
+    background: #f7faf7;
+}
+
+.hero-portrait img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    transform: scale(1.38);
+    transform-origin: 50% 19%;
 }
 
 .hero-title {
@@ -138,6 +147,19 @@ html {
 
 .hero-project-link:hover {
     background: #bceac5;
+}
+
+.hero-cv-link {
+    display: inline-flex;
+    border: 1px solid #a5c4ae;
+    color: #ecf8ee;
+    padding: 0.69rem 0.95rem;
+    border-radius: 0.55rem;
+    font-weight: 700;
+}
+
+.hero-cv-link:hover {
+    background: rgba(214, 245, 217, 0.12);
 }
 
 .hero-contact-link {
@@ -170,6 +192,7 @@ html {
 }
 
 .ladder-chat {
+    position: relative;
     display: grid;
     place-items: center;
     inline-size: 2.75rem;
@@ -185,6 +208,31 @@ html {
 .ladder-chat:hover,
 .ladder-chat[aria-expanded="true"] {
     background: #d7eedb;
+}
+
+.ladder-chat-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 0.4rem);
+    inset-inline-end: 0;
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.35rem;
+    background: #203b2c;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.ladder-chat:focus-visible .ladder-chat-tooltip {
+    display: block;
+}
+
+@media (hover: hover) {
+    .ladder-chat:hover .ladder-chat-tooltip {
+        display: block;
+    }
 }
 
 .ladder-chat-icon {
@@ -301,6 +349,7 @@ html {
 }
 
 .hero-project-link:focus-visible,
+.hero-cv-link:focus-visible,
 .hero-contact-link:focus-visible {
     outline: 2px solid #f7cd77;
     outline-offset: 3px;
@@ -486,8 +535,8 @@ html {
     }
 
     .hero-portrait {
-        width: 3rem;
-        height: 3rem;
+        width: 3.5rem;
+        height: 3.5rem;
     }
 }
 
@@ -750,7 +799,6 @@ input:focus, textarea:focus {
 .project-stack .language-badge {
     background: #dcf0e1;
     color: #214e34;
-    font-weight: 800;
 }
 
 .project-actions {
@@ -882,6 +930,92 @@ input:focus, textarea:focus {
 
 #project-modal [hidden] {
     display: none;
+}
+
+.case-study {
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid #dbe4dc;
+    border-radius: 0.65rem;
+    background: #f6f9f6;
+    color: #394b40;
+    font-size: 0.9rem;
+}
+
+.case-study h3 {
+    margin-bottom: 0.5rem;
+    color: #213a2b;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.case-study-flow,
+.case-study-results {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.case-study-flow {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.case-study-flow li {
+    padding: 0.65rem;
+    border: 1px solid #dbe4dc;
+    border-radius: 0.45rem;
+    background: #fff;
+}
+
+.case-study-flow strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: #254c35;
+}
+
+.case-study-results {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+}
+
+.case-study-results dt {
+    font-size: 0.78rem;
+}
+
+.case-study-results dd {
+    color: #254c35;
+    font-weight: 800;
+}
+
+.identity-bubble {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.75rem;
+    background: #d6f5d9;
+    color: #183826;
+    font-weight: 750;
+}
+
+.identity-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -0.23rem;
+    left: 1rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    background: inherit;
+    transform: rotate(45deg);
+}
+
+.identity-bubble:hover {
+    background: #bceac5;
+}
+
+.identity-bubble:focus-visible {
+    outline: 2px solid #f7cd77;
+    outline-offset: 3px;
 }
 
 /* .project-card-image */
