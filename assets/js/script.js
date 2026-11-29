@@ -197,15 +197,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const studentFigure = document.querySelector('.ladder-student');
     if (studentFigure) {
-        const greetingObserver = !reducedMotion.matches && 'IntersectionObserver' in window
-            ? new IntersectionObserver((entries, observer) => {
-                entries.forEach(({ isIntersecting, target }) => {
-                    if (isIntersecting) {
-                        target.classList.add('is-greeting');
-                        observer.unobserve(target);
-                    }
+        const greetingObserver = 'IntersectionObserver' in window
+            ? new IntersectionObserver((entries) => {
+                entries.forEach(({ isIntersecting, intersectionRatio, target }) => {
+                    target.classList.toggle('is-greeting', isIntersecting && intersectionRatio >= 0.5);
                 });
-            }, { threshold: 0.65 })
+            }, { threshold: 0.5 })
             : null;
 
         let openGreeting;
@@ -213,6 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!openGreeting) return;
             openGreeting.actions.hidden = true;
             openGreeting.trigger.setAttribute('aria-expanded', 'false');
+            delete openGreeting.greeting.dataset.menuOpen;
             openGreeting = undefined;
         }
 
@@ -257,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function() {
             actions.id = 'greeter-actions-' + host.dataset.greeter;
             actions.hidden = true;
             trigger.setAttribute('aria-controls', actions.id);
-            const panel = { controls, trigger, actions };
+            const panel = { greeting, controls, trigger, actions };
             let reactionTimer;
             let replyTimer;
 
@@ -295,8 +293,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
                 closeGreeting();
-                greetingObserver?.unobserve(greeting);
-                greeting.classList.remove('is-greeting');
+                greeting.dataset.menuOpen = '';
                 actions.hidden = false;
                 trigger.setAttribute('aria-expanded', 'true');
                 openGreeting = panel;
@@ -307,9 +304,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const stage = document.createElement('div');
             stage.className = 'greeter-stage';
-            stage.addEventListener('animationend', (event) => {
-                if (event.target === stage && event.animationName === 'greeter-path') greeting.classList.remove('is-greeting');
-            });
             controls.append(trigger, actions);
             stage.append(message, controls);
             greeting.append(stage);

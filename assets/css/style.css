@@ -698,20 +698,20 @@ html {
 }
 
 .is-greeting .greeter-stage {
-    animation: greeter-path var(--greeter-duration) linear both;
+    animation: greeter-path var(--greeter-duration) linear infinite;
 }
 
 .is-greeting .greeter-pose {
-    animation: greeter-hop var(--greeter-duration) ease-in-out both;
+    animation: greeter-hop var(--greeter-duration) ease-in-out infinite;
 }
 
 .is-greeting .section-student {
-    animation: greeter-turn var(--greeter-duration) steps(1, end) both;
+    animation: greeter-turn var(--greeter-duration) steps(1, end) infinite;
 }
 
 .is-greeting :is(.student-arm, .student-leg) {
     --stride-angle: 22deg;
-    animation: greeter-stride var(--greeter-duration) ease-in-out both;
+    animation: greeter-stride var(--greeter-duration) ease-in-out infinite;
 }
 
 .is-greeting :is(.student-arm-right, .student-leg-right) {
@@ -720,6 +720,10 @@ html {
 
 .is-greeting .greeter-message {
     animation: open-chat-menu 240ms ease-out 760ms both;
+}
+
+.section-greeter[data-menu-open] :is(.greeter-stage, .greeter-pose, .section-student, .student-arm, .student-leg) {
+    animation-play-state: paused;
 }
 
 @keyframes greeter-path {
