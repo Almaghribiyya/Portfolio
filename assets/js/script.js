@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Match the character's position to the page position between section headings.
     if (ladder && ladderMenu && ladderStart) {
         const student = ladder.querySelector('.ladder-student');
-        const destinations = [...ladderMenu.querySelectorAll('a[href^="#"]')]
+        const destinations = [...ladderMenu.querySelectorAll('a[href^="#"]:not([href="#home"])')]
             .map((link) => document.getElementById(link.hash.slice(1)))
             .filter(Boolean);
         let stops = [];
@@ -187,6 +187,50 @@ document.addEventListener('DOMContentLoaded', function() {
         currentYearEl.textContent = new Date().getFullYear();
     }
 
+    const profilePhoto = document.getElementById('profile-photo-dialog');
+    const profilePhotoTrigger = document.querySelector('.profile-photo-trigger');
+    if (profilePhoto && profilePhotoTrigger) {
+        profilePhotoTrigger.addEventListener('click', (event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (typeof profilePhoto.showModal !== 'function') return;
+            event.preventDefault();
+            profilePhoto.showModal();
+        });
+    }
+
+    const studentFigure = document.querySelector('.ladder-student');
+    if (studentFigure) {
+        const greetingObserver = !reducedMotion.matches && 'IntersectionObserver' in window
+            ? new IntersectionObserver((entries, observer) => {
+                entries.forEach(({ isIntersecting, target }) => {
+                    if (isIntersecting) {
+                        target.classList.add('is-greeting');
+                        observer.unobserve(target);
+                    }
+                });
+            }, { threshold: 0.65 })
+            : null;
+
+        document.querySelectorAll('[data-greeter]').forEach((host) => {
+            const greeting = document.createElement('div');
+            greeting.className = 'section-greeter';
+            greeting.setAttribute('aria-hidden', 'true');
+
+            const message = document.createElement('span');
+            message.className = 'greeter-message';
+            message.textContent = 'Hi there, welcome!';
+
+            const pose = document.createElement('div');
+            pose.className = 'greeter-pose';
+            const costume = studentFigure.cloneNode(true);
+            costume.className = 'section-student';
+            pose.append(costume);
+            greeting.append(message, pose);
+            host.append(greeting);
+            greetingObserver?.observe(greeting);
+        });
+    }
+
     // Reading progress bar
     const scrollProgress = document.getElementById('scroll-progress');
     if (scrollProgress) {
@@ -277,16 +321,18 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        modal.addEventListener('click', (event) => {
-            if (event.target === modal) {
-                const bounds = modal.getBoundingClientRect();
-                if (event.clientX < bounds.left || event.clientX > bounds.right ||
-                    event.clientY < bounds.top || event.clientY > bounds.bottom) {
-                    modal.close();
-                }
+    }
+
+    document.querySelectorAll('dialog').forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog) return;
+            const bounds = dialog.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right ||
+                event.clientY < bounds.top || event.clientY > bounds.bottom) {
+                dialog.close();
             }
         });
-    }
+    });
 
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectSearch = document.getElementById('project-search');

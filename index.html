@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=mram">
 </head>
 <body class="theme-body">
     <div id="scroll-progress"></div>
@@ -34,7 +34,9 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
-                    <a href="#home" class="brand-mark" aria-label="Go to homepage">RM</a>
+                    <a href="#home" class="brand-mark" aria-label="MRAM home">
+                        <img src="assets/images/favicon.svg?v=mram" alt="" width="36" height="36">
+                    </a>
                 </div>
                 <div class="hidden md:flex items-center space-x-4 lg:space-x-8">
                     <a href="#home" class="nav-link text-gray-700">Home</a>
@@ -43,7 +45,6 @@
                     <a href="#experience" class="nav-link text-gray-700">Experience</a>
                     <a href="#publications" class="nav-link text-gray-700">Publications</a>
                     <a href="#skills" class="nav-link text-gray-700">Skills</a>
-                    <a href="assets/Muhammad%20Rezka%20Al%20Maghribi.pdf" download class="inline-flex items-center px-4 py-2 rounded-lg button-primary">Download CV</a>
                 </div>
                 <div class="md:hidden flex items-center">
                     <button id="menu-btn" class="text-gray-700" aria-label="Toggle menu" aria-controls="mobile-menu" aria-expanded="false">
@@ -62,7 +63,6 @@
                 <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Experience</a>
                 <a href="#publications" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Publications</a>
                 <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Skills</a>
-                <a href="assets/Muhammad%20Rezka%20Al%20Maghribi.pdf" download class="block px-3 py-2 rounded-md text-base font-semibold text-gray-900 hover:bg-gray-50">Download CV</a>
             </div>
         </div>
     </nav>
@@ -71,12 +71,15 @@
         <div class="hero-layout max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div>
                 <div class="hero-identity mb-5">
-                    <span class="hero-portrait">
-                        <img src="assets/images/Foto%20Wisuda%20Final.jpeg" alt="Portrait of Rezka Al Maghribi" width="1600" height="1194">
-                    </span>
+                    <a href="assets/images/Foto%20Wisuda%20Final.jpeg" class="profile-photo-trigger" aria-label="View full-size profile photo" aria-haspopup="dialog" aria-controls="profile-photo-dialog">
+                        <span class="hero-portrait">
+                            <img src="assets/images/Foto%20Wisuda%20Final.jpeg" alt="" width="1600" height="1194">
+                        </span>
+                        <span class="profile-photo-zoom" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
+                    </a>
                     <p>Informatics graduate · Jakarta, Indonesia</p>
                 </div>
-                <h1 class="hero-title mb-3">Rezka Al Maghribi</h1>
+                <h1 class="hero-title mb-3">Muhammad Rezka Al Maghribi</h1>
                 <h2 class="text-xl md:text-2xl font-semibold mb-4">AI Engineering &amp; Software Development</h2>
                 <p class="hero-summary mb-4 md:mb-6">For my thesis, I built an Android app that answers questions about the Qur’an using retrieval-augmented generation (RAG) and 6,236 verses from Indonesia’s Ministry of Religious Affairs.</p>
                 <div class="flex flex-wrap items-center gap-4">
@@ -86,7 +89,9 @@
                 </div>
                 <p class="hero-availability mt-3 md:mt-5">Open to full-time roles, internships, and freelance work</p>
             </div>
-            <div class="ladder-start" aria-hidden="true"></div>
+            <div class="hero-welcome" data-greeter="home">
+                <div class="ladder-start" aria-hidden="true"></div>
+            </div>
         </div>
     </section>
 
@@ -109,6 +114,7 @@
                     <span class="ladder-chat-tooltip" aria-hidden="true">Explore sections</span>
                 </button>
                 <nav id="ladder-menu" class="ladder-menu" aria-label="Explore the portfolio" hidden>
+                    <a href="#home" class="ladder-home-link">Back to profile</a>
                     <a href="#projects">Projects</a>
                     <a href="#education">Education</a>
                     <a href="#experience">Experience</a>
@@ -122,7 +128,9 @@
 
     <section id="projects" class="py-16 projects-surface">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-7 section-title">Projects</h2>
+            <div class="section-heading mb-7" data-greeter="projects">
+                <h2 class="text-3xl font-bold section-title">Projects</h2>
+            </div>
             <div class="projects-toolbar mb-8">
                 <div class="flex flex-wrap gap-2" id="project-filters" role="group" aria-label="Filter by project category">
                     <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">All</button>
@@ -150,8 +158,8 @@
                         </div>
                         <p class="project-summary">Built an Android app that answers questions by retrieving relevant verses from all 114 surahs in the Ministry of Religious Affairs&#8217; Qur&#8217;an dataset.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Dart</li>
-                            <li class="language-badge">Python</li>
+                            <li><img src="https://skillicons.dev/icons?i=dart&amp;theme=light" alt="" width="16" height="16" loading="lazy">Dart</li>
+                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
                             <li>Flutter</li>
                             <li>FastAPI</li>
                             <li>Qdrant</li>
@@ -178,7 +186,7 @@
                         <h3>Agentic Medical Assistant (AMIA)</h3>
                         <p class="project-summary">Built a chatbot prototype that retrieves medical information and analyzes PDFs in Indonesian and English.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Python</li>
+                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
                             <li>Streamlit</li>
                             <li>LangChain</li>
                             <li>Gemini</li>
@@ -198,7 +206,7 @@
                         <h3>Wicara</h3>
                         <p class="project-summary">Documented a Flutter prototype for public speaking practice. Finalist at the 37th PIMNAS.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Dart</li>
+                            <li><img src="https://skillicons.dev/icons?i=dart&amp;theme=light" alt="" width="16" height="16" loading="lazy">Dart</li>
                             <li>Flutter</li>
                             <li>Large language models</li>
                         </ul>
@@ -215,7 +223,7 @@
                         <h3>BAHLIL</h3>
                         <p class="project-summary">Managed a five-person team building a native Android library app with bookmarks, search, and reading history.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Java</li>
+                            <li><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="" width="16" height="16" loading="lazy">Java</li>
                             <li>Android Jetpack</li>
                             <li>Firebase</li>
                             <li>Firestore</li>
@@ -234,7 +242,7 @@
                         <h3>Blade of Lumora</h3>
                         <p class="project-summary">Built a Unity action platformer with combat and enemy AI in a dark forest.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">C#</li>
+                            <li><img src="https://skillicons.dev/icons?i=cs&amp;theme=light" alt="" width="16" height="16" loading="lazy">C#</li>
                             <li>Unity</li>
                         </ul>
                         <div class="project-actions">
@@ -252,7 +260,7 @@
                         <h3>PBKDF2 CryptoSuite</h3>
                         <p class="project-summary">Built a browser demo that derives password-based keys for text encryption and decryption.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">JavaScript</li>
+                            <li><img src="https://skillicons.dev/icons?i=js&amp;theme=light" alt="" width="16" height="16" loading="lazy">JavaScript</li>
                             <li>Node.js</li>
                             <li>Tailwind CSS</li>
                             <li>PBKDF2</li>
@@ -319,7 +327,7 @@
                         <h3>Pustaka Digital</h3>
                         <p class="project-summary">Built a Node.js backend that connects Express routes to MySQL through Sequelize.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">JavaScript</li>
+                            <li><img src="https://skillicons.dev/icons?i=js&amp;theme=light" alt="" width="16" height="16" loading="lazy">JavaScript</li>
                             <li>Node.js</li>
                             <li>Express</li>
                             <li>Sequelize</li>
@@ -338,7 +346,7 @@
                         <h3>Komdatjar</h3>
                         <p class="project-summary">Visualized network traffic in 3D by source IP, label, and timestamp.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Python</li>
+                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
                             <li>Streamlit</li>
                             <li>Data visualization</li>
                         </ul>
@@ -355,7 +363,7 @@
                         <h3>Coffee Shop Cashier System</h3>
                         <p class="project-summary">Used object-oriented Java to model caf&#233; menu items and orders in a cashier application.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Java</li>
+                            <li><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="" width="16" height="16" loading="lazy">Java</li>
                             <li>Object-oriented programming</li>
                         </ul>
                         <div class="project-actions">
@@ -371,7 +379,7 @@
                         <h3>PBKDF2 in Python</h3>
                         <p class="project-summary">Built a Streamlit demo of PBKDF2 key derivation and text encryption and decryption.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li class="language-badge">Python</li>
+                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
                             <li>Streamlit</li>
                             <li>PBKDF2</li>
                         </ul>
@@ -389,30 +397,20 @@
 
     <section id="about" class="py-16 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">About Me</h2>
+            <div class="section-heading mb-12" data-greeter="about">
+                <h2 class="text-3xl font-bold section-title">About Me</h2>
+            </div>
             <div class="flex flex-col md:flex-row">
                 <div class="md:w-1/2 mb-8 md:mb-0 pr-0 md:pr-8">
                     <h3 class="text-2xl font-semibold mb-4">Who I Am</h3>
                     <p class="text-gray-600 mb-6">I'm an Informatics graduate from Universitas Pembangunan Nasional Veteran Jakarta, based in Jakarta, Indonesia. My project experience spans software development, data science, large language models, and AI engineering.</p>
                     <p class="text-gray-600 mb-6">I build applications that combine language models, document retrieval, and mobile or web interfaces. My projects include a Qur’an question-answering app and a chatbot prototype for retrieving medical information and analyzing PDFs.</p>
-                    <p class="text-gray-600 mb-6">Outside of coding, I enjoy Counter-Strike and spending time on Discord.</p>
-                    <div class="flex space-x-4">
-                        <a href="https://github.com/Almaghribiyya" target="_blank" rel="noopener noreferrer" class="text-gray-700" aria-label="GitHub Profile">
-                            <i class="fab fa-github fa-2x"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/muhammad-rezka-al-maghribi-a04299284/" target="_blank" rel="noopener noreferrer" class="text-gray-700" aria-label="LinkedIn Profile">
-                            <i class="fab fa-linkedin fa-2x"></i>
-                        </a>
-                        <a href="mailto:rezkaalmamuhammad@gmail.com" class="text-gray-700" aria-label="Email">
-                            <i class="fas fa-envelope fa-2x"></i>
-                        </a>
-                        <a href="https://www.instagram.com/rezkaalma" target="_blank" rel="noopener noreferrer" class="text-gray-700" aria-label="Instagram Profile">
-                            <i class="fab fa-instagram fa-2x"></i>
-                        </a>
-                    </div>
+                    <p class="text-gray-600">Outside of coding, I enjoy Counter-Strike and spending time on Discord.</p>
                 </div>
                 <div class="md:w-1/2">
-                    <h3 id="education" class="text-2xl font-semibold mb-4">My Education</h3>
+                    <div class="section-heading mb-4" data-greeter="education">
+                        <h3 id="education" class="text-2xl font-semibold">My Education</h3>
+                    </div>
                     <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
                         <div class="flex items-start mb-6">
                             <div class="bg-emerald-100 p-3 rounded-full mr-4">
@@ -443,7 +441,9 @@
 
     <section id="experience" class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">Experience</h2>
+            <div class="section-heading mb-12" data-greeter="experience">
+                <h2 class="text-3xl font-bold section-title">Experience</h2>
+            </div>
             <div class="relative">
                 <div class="border-l-2 border-emerald-200 pl-8 ml-4 space-y-8">
                     <div class="relative timeline-item">
@@ -467,7 +467,9 @@
 
     <section id="publications" class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">Research Publications</h2>
+            <div class="section-heading mb-12" data-greeter="publications">
+                <h2 class="text-3xl font-bold section-title">Research Publications</h2>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <article id="publication-wicara" class="bg-white p-6 rounded-lg shadow-sm flex flex-col">
                     <p class="text-sm font-medium text-gray-600 mb-2">Co-author · IEEE ICIMCIS 2024</p>
@@ -487,7 +489,9 @@
 
     <section id="skills" class="py-16 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">Skills</h2>
+            <div class="section-heading mb-12" data-greeter="skills">
+                <h2 class="text-3xl font-bold section-title">Skills</h2>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-code text-emerald-700 mr-3"></i> Programming & Languages</h3>
@@ -557,7 +561,9 @@
 
     <section class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold mb-12 section-title">Achievements</h2>
+            <div class="section-heading mb-12" data-greeter="achievements">
+                <h2 class="text-3xl font-bold section-title">Achievements</h2>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="bg-gray-50 p-6 rounded-lg shadow-sm card-hover">
                     <h3 class="text-xl font-semibold mb-1">3rd Place, UI/UX Competition</h3>
@@ -580,9 +586,9 @@
 
     <section id="cta" class="bg-slate-900">
     <div class="max-w-4xl mx-auto text-center py-16 px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl md:text-4xl font-bold text-white">
-            Interested in working together?
-        </h2>
+        <div class="section-heading contact-heading" data-greeter="contact">
+            <h2 class="text-3xl md:text-4xl font-bold text-white">Interested in working together?</h2>
+        </div>
         <p class="text-lg text-slate-300 mt-4 mb-8">
             Get in touch to discuss roles or projects in software development and AI engineering.
         </p>
@@ -594,7 +600,6 @@
                 Email Me
             </a>
         </div>
-        <a href="#home" class="identity-bubble mt-7"><span aria-hidden="true">&uarr;</span> Back to profile</a>
     </div>
     </section>
 
@@ -602,7 +607,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0 text-center md:text-left">
-                    <a href="#home" class="text-xl font-bold gradient-text">Rezka Al Maghribi</a>
+                    <a href="#home" class="text-xl font-bold gradient-text">MuhammadRezka Al Maghribi</a>
                     <p class="text-gray-400 mt-2">Informatics Graduate & Developer</p>
                 </div>
                 <div class="flex space-x-6">
@@ -625,6 +630,17 @@
             </div>
         </div>
     </footer>
+
+    <dialog id="profile-photo-dialog" aria-labelledby="profile-photo-title">
+        <div class="profile-photo-header">
+            <h2 id="profile-photo-title">Profile photo</h2>
+            <form method="dialog">
+                <button type="submit" class="modal-button view-details" autofocus>Close</button>
+            </form>
+        </div>
+        <img src="assets/images/Foto%20Wisuda%20Final.jpeg" alt="Rezka Al Maghribi in a black suit and tie" width="1600" height="1194" loading="lazy" class="profile-photo-full">
+        <a href="assets/images/Foto%20Wisuda%20Final.jpeg" target="_blank" rel="noopener noreferrer" class="profile-photo-original">Open original image (1600 × 1194)</a>
+    </dialog>
 
     <dialog id="project-modal" aria-labelledby="modal-title">
         <div class="flex justify-between items-start gap-3 mb-4">

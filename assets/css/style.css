@@ -67,17 +67,15 @@ html {
 
 /* .brand-mark */
 .brand-mark {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 9999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.86rem;
-    color: #fff;
-    background: var(--gradient);
-    box-shadow: var(--shadow-sm);
+    display: inline-block;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+.brand-mark:focus-visible {
+    outline: 2px solid #28503b;
+    outline-offset: 3px;
 }
 
 .hero-surface {
@@ -102,6 +100,37 @@ html {
     color: #d1e4d4;
     font-size: 0.9rem;
     font-weight: 600;
+}
+
+.profile-photo-trigger {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    border-radius: 50%;
+}
+
+.profile-photo-trigger:focus-visible {
+    outline: 2px solid #f7cd77;
+    outline-offset: 4px;
+}
+
+.profile-photo-zoom {
+    position: absolute;
+    right: -0.18rem;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 1px solid #bde4c9;
+    border-radius: 50%;
+    background: #d6f5d9;
+    color: #183826;
+    font-size: 0.67rem;
+}
+
+.profile-photo-trigger:hover .profile-photo-zoom {
+    background: #fff;
 }
 
 .hero-portrait {
@@ -342,6 +371,10 @@ html {
     background: #c5e6cb;
 }
 
+.ladder-home-link {
+    grid-column: 1 / -1;
+}
+
 .ladder-menu a:focus-visible,
 .ladder-chat:focus-visible {
     outline: 2px solid #28503b;
@@ -387,18 +420,23 @@ html {
     transform: translateY(var(--student-travel));
 }
 
-.ladder-student {
+.ladder-student,
+.section-student {
     position: absolute;
     top: 0;
-    left: 50%;
     width: 62px;
     height: 62px;
-    transform: translateX(-50%) scale(var(--student-scale));
-    transform-origin: top center;
     filter: drop-shadow(0 2px 2px rgba(11, 25, 19, 0.45));
 }
 
-.ladder-student span {
+.ladder-student {
+    left: 50%;
+    transform: translateX(-50%) scale(var(--student-scale));
+    transform-origin: top center;
+}
+
+.ladder-student span,
+.section-student span {
     display: block;
     position: absolute;
 }
@@ -441,8 +479,8 @@ html {
     top: 24px;
     width: 21px;
     height: 24px;
-    background: #d09456;
-    border: 2px solid #895a35;
+    background: var(--student-pack, #d09456);
+    border: 2px solid var(--student-trim, #895a35);
     border-radius: 9px 3px 5px 8px;
 }
 
@@ -451,9 +489,9 @@ html {
     top: 23px;
     width: 22px;
     height: 23px;
-    background: #81a967;
+    background: var(--student-shirt, #81a967);
     border-radius: 6px 6px 4px 4px;
-    border-left: 3px solid #9d673b;
+    border-left: 3px solid var(--student-trim, #9d673b);
 }
 
 .student-arm {
@@ -461,7 +499,7 @@ html {
     left: 18px;
     width: 7px;
     height: 19px;
-    background: #a6c987;
+    background: var(--student-sleeve, #a6c987);
     border-bottom: 5px solid #dcac87;
     border-radius: 4px;
     transform: rotate(31deg);
@@ -478,7 +516,7 @@ html {
     left: 22px;
     width: 8px;
     height: 19px;
-    background: #28433b;
+    background: var(--student-trousers, #28433b);
     border-bottom: 4px solid #d5e6d8;
     border-radius: 3px;
     transform: rotate(14deg);
@@ -505,6 +543,192 @@ html {
     to { rotate: 20deg; }
 }
 
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.contact-heading {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-welcome {
+    position: relative;
+}
+
+.hero-welcome .section-greeter {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 2.5rem;
+}
+
+.section-greeter {
+    --greeter-scale: 0.82;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.3rem;
+    flex: 0 0 auto;
+}
+
+.greeter-pose {
+    position: relative;
+    width: calc(62px * var(--greeter-scale));
+    height: calc(62px * var(--greeter-scale));
+}
+
+.section-student {
+    inset-inline-start: 0;
+    transform: scale(var(--greeter-scale));
+    transform-origin: top left;
+}
+
+.greeter-message {
+    position: relative;
+    padding: 0.28rem 0.48rem;
+    border: 1px solid #b8d1bf;
+    border-radius: 0.45rem;
+    background: #edf5eb;
+    color: #284634;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.greeter-message::after {
+    content: '';
+    position: absolute;
+    right: -0.18rem;
+    top: 0.5rem;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-top: 1px solid #b8d1bf;
+    border-right: 1px solid #b8d1bf;
+    background: inherit;
+    transform: rotate(45deg);
+}
+
+.is-greeting .greeter-pose {
+    animation: greeter-jump 620ms ease-in-out both;
+}
+
+.is-greeting .greeter-message {
+    animation: open-chat-menu 240ms ease-out 170ms both;
+}
+
+@keyframes greeter-jump {
+    0%, 100% { transform: translateY(0); }
+    18% { transform: translateY(2px) scale(1.04, 0.94); }
+    49% { transform: translateY(-12px) rotate(-4deg); }
+    74% { transform: translateY(1px) scale(1.04, 0.95); }
+    86% { transform: translateY(-3px); }
+}
+
+[data-greeter="home"] {
+    --student-shirt: linear-gradient(#58b39f 0 67%, #3f8f7d 67%);
+    --student-sleeve: #58b39f;
+    --student-pack: #66829c;
+    --student-trim: #455f78;
+    --student-trousers: #243449;
+}
+
+[data-greeter="projects"] {
+    --student-shirt: linear-gradient(90deg, #b95438 0 48%, #e7ba84 48% 54%, #b95438 54%);
+    --student-sleeve: #b95438;
+    --student-pack: #ddae69;
+    --student-trim: #906233;
+    --student-trousers: #315d64;
+}
+
+[data-greeter="about"] {
+    --student-shirt: linear-gradient(#436c8a 0 24%, #86b8d5 24%);
+    --student-sleeve: #86b8d5;
+    --student-pack: #557499;
+    --student-trim: #3b5876;
+    --student-trousers: #3b414b;
+}
+
+[data-greeter="education"] {
+    --student-shirt: linear-gradient(125deg, #25293e 0 40%, #e6b35f 40% 53%, #25293e 53%);
+    --student-sleeve: #35384c;
+    --student-pack: #59476e;
+    --student-trim: #3a2d4a;
+    --student-trousers: #2f343e;
+}
+
+[data-greeter="experience"] {
+    --student-shirt: linear-gradient(115deg, #663d77 0 44%, #eed9dc 44% 58%, #663d77 58%);
+    --student-sleeve: #785187;
+    --student-pack: #9b7863;
+    --student-trim: #714e43;
+    --student-trousers: #353547;
+}
+
+[data-greeter="publications"] {
+    --student-shirt: repeating-linear-gradient(0deg, #d2b69b 0 4px, #dbc5ad 4px 5px);
+    --student-sleeve: #d2b69b;
+    --student-pack: #779179;
+    --student-trim: #49604a;
+    --student-trousers: #4b3e39;
+}
+
+[data-greeter="skills"] {
+    --student-shirt: linear-gradient(#466ccb 0 40%, #f4d87b 40% 54%, #466ccb 54%);
+    --student-sleeve: #567cda;
+    --student-pack: #7b5cd3;
+    --student-trim: #4b3891;
+    --student-trousers: #333b60;
+}
+
+[data-greeter="achievements"] {
+    --student-shirt: linear-gradient(115deg, #843745 0 46%, #f1eadf 46% 59%, #843745 59%);
+    --student-sleeve: #974957;
+    --student-pack: #a86055;
+    --student-trim: #6e3e39;
+    --student-trousers: #353039;
+}
+
+[data-greeter="contact"] {
+    --student-shirt: linear-gradient(#89b29c 0 77%, #557a65 77%);
+    --student-sleeve: #ded4ae;
+    --student-pack: #538c83;
+    --student-trim: #365e55;
+    --student-trousers: #3f4e42;
+}
+
+:is([data-greeter="home"], [data-greeter="skills"]) .student-shirt {
+    border-radius: 8px 8px 5px 5px;
+}
+
+[data-greeter="education"] .student-head::after {
+    content: '';
+    position: absolute;
+    top: -0.59rem;
+    left: -0.15rem;
+    width: 1.85rem;
+    height: 0.48rem;
+    background: #24263b;
+    clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+}
+
+:is([data-greeter="experience"], [data-greeter="publications"]) .student-shirt {
+    height: 26px;
+    border-radius: 4px 4px 2px 2px;
+}
+
+[data-greeter="achievements"] .student-shirt::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 8px;
+    height: 5px;
+    background: #32313d;
+    clip-path: polygon(0 0, 50% 38%, 100% 0, 100% 100%, 50% 62%, 0 100%);
+}
+
 @media (min-width: 768px) {
     .hero-layout {
         grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -519,6 +743,19 @@ html {
 }
 
 @media (max-width: 767px) {
+    .section-greeter {
+        --greeter-scale: 0.66;
+    }
+
+    .greeter-message {
+        max-width: 5rem;
+    }
+
+    .hero-welcome .section-greeter {
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+    }
+
     .site-ladder {
         --rung-spacing: 14px;
         --student-scale: 0.5;
@@ -546,6 +783,8 @@ html {
     }
 
     .ladder-menu,
+    .is-greeting .greeter-pose,
+    .is-greeting .greeter-message,
     .is-climbing .student-arm,
     .is-climbing .student-leg {
         animation: none;
@@ -788,17 +1027,20 @@ input:focus, textarea:focus {
 }
 
 .project-stack li {
-    background: #f1f4f1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #eef2f5;
     border-radius: 0.35rem;
-    color: #425449;
+    color: #334155;
     padding: 0.24rem 0.52rem;
     font-size: 0.78rem;
     font-weight: 600;
 }
 
-.project-stack .language-badge {
-    background: #dcf0e1;
-    color: #214e34;
+.project-stack img {
+    flex: 0 0 1rem;
+    border-radius: 0.2rem;
 }
 
 .project-actions {
@@ -937,8 +1179,49 @@ input:focus, textarea:focus {
     padding: clamp(1rem, 4vw, 1.75rem);
 }
 
-#project-modal::backdrop {
+:is(#profile-photo-dialog, #project-modal)::backdrop {
     background: rgba(12, 27, 19, 0.68);
+}
+
+#profile-photo-dialog {
+    width: min(calc(100% - 1.5rem), 64rem);
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: clamp(0.65rem, 3vw, 1.25rem);
+    overflow: auto;
+    border: 1px solid #dbe4dc;
+    border-radius: 0.85rem;
+    background: #fff;
+    color: #27372d;
+}
+
+.profile-photo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    font-weight: 700;
+}
+
+.profile-photo-full {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: max(5rem, calc(100dvh - 8rem));
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.profile-photo-original {
+    display: table;
+    margin: 0.65rem auto 0;
+    color: #265f42;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 #project-modal [hidden] {
@@ -1089,38 +1372,6 @@ input:focus, textarea:focus {
     font-weight: 800;
 }
 
-.identity-bubble {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.6rem 0.85rem;
-    border-radius: 0.75rem;
-    background: #d6f5d9;
-    color: #183826;
-    font-weight: 750;
-}
-
-.identity-bubble::after {
-    content: '';
-    position: absolute;
-    bottom: -0.23rem;
-    left: 1rem;
-    width: 0.55rem;
-    height: 0.55rem;
-    background: inherit;
-    transform: rotate(45deg);
-}
-
-.identity-bubble:hover {
-    background: #bceac5;
-}
-
-.identity-bubble:focus-visible {
-    outline: 2px solid #f7cd77;
-    outline-offset: 3px;
-}
-
 /* .project-card-image */
 .project-card-image {
     position: absolute;
@@ -1188,14 +1439,6 @@ input:focus, textarea:focus {
     background-color: #0b1222;
 }
 
-/* a icon hover */
-a[aria-label="GitHub Profile"]:hover,
-a[aria-label="LinkedIn Profile"]:hover,
-a[aria-label="Instagram Profile"]:hover,
-a[aria-label="Resume PDF"]:hover {
-    color: var(--primary-color);
-}
-
 /* @media (max-width: 768px) */
 @media (max-width: 768px) {
     .section-title::after {
@@ -1208,7 +1451,7 @@ a[aria-label="Resume PDF"]:hover {
 
 /* @media print */
 @media print {
-    nav, footer, .ladder-navigation, .site-ladder, .contact-form, #project-modal {
+    nav, footer, .ladder-navigation, .site-ladder, .contact-form, #profile-photo-dialog, #project-modal {
         display: none;
     }
     
