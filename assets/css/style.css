@@ -107,6 +107,7 @@ html {
     display: inline-flex;
     flex: 0 0 auto;
     border-radius: 50%;
+    cursor: pointer;
 }
 
 .profile-photo-trigger:focus-visible {
@@ -550,39 +551,119 @@ html {
     gap: 0.65rem;
 }
 
+.section-heading[data-greeter-side="left"] {
+    justify-content: flex-start;
+}
+
 .contact-heading {
     justify-content: center;
     flex-wrap: wrap;
 }
 
-.hero-welcome {
-    position: relative;
+.contact-heading[data-greeter-side="left"] {
+    justify-content: center;
 }
 
-.hero-welcome .section-greeter {
-    position: absolute;
-    top: 0;
-    inset-inline-end: 2.5rem;
+.hero-welcome:not(:empty) {
+    margin-top: 1rem;
 }
 
 .section-greeter {
     --greeter-scale: 0.82;
+    --greeter-step: 1.75rem;
+    --greeter-direction: -1;
+    --greeter-duration: 2.35s;
     display: inline-flex;
+    padding-inline-start: var(--greeter-step);
+    flex: 0 0 auto;
+}
+
+[data-greeter-side="left"] > .section-greeter {
+    --greeter-direction: 1;
+    order: -1;
+    padding-inline-start: 0;
+    padding-inline-end: var(--greeter-step);
+}
+
+.greeter-stage {
+    display: flex;
     align-items: flex-start;
     gap: 0.3rem;
-    flex: 0 0 auto;
+}
+
+[data-greeter-side="left"] .greeter-stage {
+    flex-direction: row-reverse;
+}
+
+.greeter-controls {
+    position: relative;
 }
 
 .greeter-pose {
     position: relative;
-    width: calc(62px * var(--greeter-scale));
-    height: calc(62px * var(--greeter-scale));
+    display: block;
+    width: max(44px, calc(62px * var(--greeter-scale)));
+    height: max(44px, calc(62px * var(--greeter-scale)));
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.greeter-pose:focus-visible,
+.greeter-actions button:focus-visible {
+    outline: 2px solid #178162;
+    outline-offset: 2px;
+}
+
+.greeter-reactor {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.greeter-actions {
+    position: absolute;
+    top: calc(100% + 0.3rem);
+    inset-inline-end: 0;
+    z-index: 8;
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border: 1px solid #b8d1bf;
+    border-radius: 0.55rem;
+    background: #edf5eb;
+    box-shadow: 0 4px 12px rgba(22, 49, 33, 0.14);
+}
+
+.greeter-actions[hidden] {
+    display: none;
+}
+
+[data-greeter-side="left"] .greeter-actions {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+}
+
+.greeter-actions button {
+    min-height: 2.75rem;
+    padding: 0 0.55rem;
+    border-radius: 0.3rem;
+    background: #fff;
+    color: #284634;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.greeter-actions button:hover {
+    background: #d6ebdb;
 }
 
 .section-student {
-    inset-inline-start: 0;
-    transform: scale(var(--greeter-scale));
-    transform-origin: top left;
+    inset-inline-start: 50%;
+    transform: translateX(-50%) scale(var(--greeter-scale));
+    transform-origin: top center;
 }
 
 .greeter-message {
@@ -610,20 +691,102 @@ html {
     transform: rotate(45deg);
 }
 
+[data-greeter-side="left"] .greeter-message::after {
+    right: auto;
+    left: -0.18rem;
+    transform: rotate(-135deg);
+}
+
+.is-greeting .greeter-stage {
+    animation: greeter-path var(--greeter-duration) linear both;
+}
+
 .is-greeting .greeter-pose {
-    animation: greeter-jump 620ms ease-in-out both;
+    animation: greeter-hop var(--greeter-duration) ease-in-out both;
+}
+
+.is-greeting .section-student {
+    animation: greeter-turn var(--greeter-duration) steps(1, end) both;
+}
+
+.is-greeting :is(.student-arm, .student-leg) {
+    --stride-angle: 22deg;
+    animation: greeter-stride var(--greeter-duration) ease-in-out both;
+}
+
+.is-greeting :is(.student-arm-right, .student-leg-right) {
+    --stride-angle: -22deg;
 }
 
 .is-greeting .greeter-message {
-    animation: open-chat-menu 240ms ease-out 170ms both;
+    animation: open-chat-menu 240ms ease-out 760ms both;
 }
 
-@keyframes greeter-jump {
+@keyframes greeter-path {
+    0%, 100% { transform: translateX(0); }
+    33%, 68% { transform: translateX(calc(var(--greeter-step) * var(--greeter-direction))); }
+}
+
+@keyframes greeter-hop {
+    0%, 33%, 56%, 100% { transform: translateY(0); }
+    43% { transform: translateY(-12px); }
+    51% { transform: translateY(2px) scale(1.04, 0.94); }
+}
+
+@keyframes greeter-turn {
+    0% { transform: translateX(-50%) scale(calc(var(--greeter-scale) * var(--greeter-direction)), var(--greeter-scale)); }
+    33%, 100% { transform: translateX(-50%) scale(var(--greeter-scale)); }
+    68% { transform: translateX(-50%) scale(calc(var(--greeter-scale) * var(--greeter-direction) * -1), var(--greeter-scale)); }
+}
+
+@keyframes greeter-stride {
+    0%, 33%, 68%, 100% { rotate: 0deg; }
+    7%, 22%, 75%, 89% { rotate: var(--stride-angle); }
+    14%, 28%, 82%, 96% { rotate: calc(var(--stride-angle) * -1); }
+}
+
+.section-greeter[data-reaction="tickle"] .greeter-reactor {
+    animation: greeter-tickle 450ms ease-out;
+}
+
+.section-greeter[data-reaction="tickle"] .student-head::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 2px;
+    width: 5px;
+    height: 3px;
+    border-radius: 50%;
+    background: #d75461;
+    box-shadow: 14px 0 #d75461;
+}
+
+.section-greeter[data-reaction="wave"] .student-arm-right {
+    animation: greeter-wave 600ms ease-in-out;
+}
+
+.section-greeter[data-reaction="jump"] .greeter-reactor {
+    animation: greeter-extra-jump 540ms ease-in-out;
+}
+
+@keyframes greeter-tickle {
+    0%, 100% { transform: translate(0); }
+    26% { transform: translate(2px, -8px) rotate(7deg); }
+    54% { transform: translate(-2px, -2px) rotate(-5deg); }
+    76% { transform: translate(1px) rotate(3deg); }
+}
+
+@keyframes greeter-wave {
+    0%, 100% { rotate: 0deg; }
+    20%, 55% { rotate: -105deg; }
+    37%, 72% { rotate: -135deg; }
+}
+
+@keyframes greeter-extra-jump {
     0%, 100% { transform: translateY(0); }
-    18% { transform: translateY(2px) scale(1.04, 0.94); }
-    49% { transform: translateY(-12px) rotate(-4deg); }
-    74% { transform: translateY(1px) scale(1.04, 0.95); }
-    86% { transform: translateY(-3px); }
+    16% { transform: scale(1.05, 0.9); }
+    45% { transform: translateY(-18px); }
+    78% { transform: scale(1.04, 0.93); }
 }
 
 [data-greeter="home"] {
@@ -745,15 +908,15 @@ html {
 @media (max-width: 767px) {
     .section-greeter {
         --greeter-scale: 0.66;
+        --greeter-step: 0.9rem;
     }
 
     .greeter-message {
         max-width: 5rem;
     }
 
-    .hero-welcome .section-greeter {
-        inset-inline-start: 0;
-        inset-inline-end: auto;
+    .has-site-ladder .ladder-start {
+        height: 1rem;
     }
 
     .site-ladder {
@@ -777,14 +940,29 @@ html {
     }
 }
 
+@media (max-width: 380px) {
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    [data-greeter-side="right"] > .section-greeter {
+        margin-inline-start: auto;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
     .ladder-menu,
+    .is-greeting .greeter-stage,
     .is-greeting .greeter-pose,
     .is-greeting .greeter-message,
+    .is-greeting .section-student,
+    .is-greeting :is(.student-arm, .student-leg),
+    .section-greeter[data-reaction] .greeter-reactor,
+    .section-greeter[data-reaction="wave"] .student-arm-right,
     .is-climbing .student-arm,
     .is-climbing .student-leg {
         animation: none;
@@ -1027,20 +1205,12 @@ input:focus, textarea:focus {
 }
 
 .project-stack li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
     background: #eef2f5;
     border-radius: 0.35rem;
     color: #334155;
     padding: 0.24rem 0.52rem;
     font-size: 0.78rem;
     font-weight: 600;
-}
-
-.project-stack img {
-    flex: 0 0 1rem;
-    border-radius: 0.2rem;
 }
 
 .project-actions {
@@ -1129,22 +1299,22 @@ input:focus, textarea:focus {
     }
 }
 
-/* .skill-tag */
-.skill-tag {
-    background-color: #ecf1f8;
-    color: #1f2937;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    transition: all var(--transition-speed) ease;
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    max-width: 100%;
+    vertical-align: middle;
 }
 
-/* .skill-tag:hover */
-.skill-tag:hover {
-    background: var(--gradient);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+.skill-badge-text {
+    padding: 0 0.65rem;
+    background: #365748;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
 }
 
 /* .success-message */
@@ -1209,19 +1379,9 @@ input:focus, textarea:focus {
     width: auto;
     height: auto;
     max-width: 100%;
-    max-height: max(5rem, calc(100dvh - 8rem));
+    max-height: max(5rem, calc(100dvh - 6rem));
     margin-inline: auto;
     object-fit: contain;
-}
-
-.profile-photo-original {
-    display: table;
-    margin: 0.65rem auto 0;
-    color: #265f42;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }
 
 #project-modal [hidden] {

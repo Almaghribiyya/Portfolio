@@ -71,12 +71,12 @@
         <div class="hero-layout max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div>
                 <div class="hero-identity mb-5">
-                    <a href="assets/images/Foto%20Wisuda%20Final.jpeg" class="profile-photo-trigger" aria-label="View full-size profile photo" aria-haspopup="dialog" aria-controls="profile-photo-dialog">
+                    <button type="button" class="profile-photo-trigger" aria-label="Enlarge profile photo" aria-haspopup="dialog" aria-controls="profile-photo-dialog">
                         <span class="hero-portrait">
                             <img src="assets/images/Foto%20Wisuda%20Final.jpeg" alt="" width="1600" height="1194">
                         </span>
                         <span class="profile-photo-zoom" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
-                    </a>
+                    </button>
                     <p>Informatics graduate · Jakarta, Indonesia</p>
                 </div>
                 <h1 class="hero-title mb-3">Muhammad Rezka Al Maghribi</h1>
@@ -88,10 +88,9 @@
                     <a href="#cta" class="hero-contact-link">Get in Touch</a>
                 </div>
                 <p class="hero-availability mt-3 md:mt-5">Open to full-time roles, internships, and freelance work</p>
+                <div class="hero-welcome" data-greeter="home" data-greeter-side="left" data-greeter-message="Hi there, welcome!"></div>
             </div>
-            <div class="hero-welcome" data-greeter="home">
-                <div class="ladder-start" aria-hidden="true"></div>
-            </div>
+            <div class="ladder-start" aria-hidden="true"></div>
         </div>
     </section>
 
@@ -128,7 +127,7 @@
 
     <section id="projects" class="py-16 projects-surface">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-heading mb-7" data-greeter="projects">
+            <div class="section-heading mb-7" data-greeter="projects" data-greeter-side="right" data-greeter-message="See what I built.">
                 <h2 class="text-3xl font-bold section-title">Projects</h2>
             </div>
             <div class="projects-toolbar mb-8">
@@ -158,8 +157,8 @@
                         </div>
                         <p class="project-summary">Built an Android app that answers questions by retrieving relevant verses from all 114 surahs in the Ministry of Religious Affairs&#8217; Qur&#8217;an dataset.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=dart&amp;theme=light" alt="" width="16" height="16" loading="lazy">Dart</li>
-                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
+                            <li>Dart</li>
+                            <li>Python</li>
                             <li>Flutter</li>
                             <li>FastAPI</li>
                             <li>Qdrant</li>
@@ -186,7 +185,7 @@
                         <h3>Agentic Medical Assistant (AMIA)</h3>
                         <p class="project-summary">Built a chatbot prototype that retrieves medical information and analyzes PDFs in Indonesian and English.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
+                            <li>Python</li>
                             <li>Streamlit</li>
                             <li>LangChain</li>
                             <li>Gemini</li>
@@ -206,7 +205,7 @@
                         <h3>Wicara</h3>
                         <p class="project-summary">Documented a Flutter prototype for public speaking practice. Finalist at the 37th PIMNAS.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=dart&amp;theme=light" alt="" width="16" height="16" loading="lazy">Dart</li>
+                            <li>Dart</li>
                             <li>Flutter</li>
                             <li>Large language models</li>
                         </ul>
@@ -223,7 +222,7 @@
                         <h3>BAHLIL</h3>
                         <p class="project-summary">Managed a five-person team building a native Android library app with bookmarks, search, and reading history.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="" width="16" height="16" loading="lazy">Java</li>
+                            <li>Java</li>
                             <li>Android Jetpack</li>
                             <li>Firebase</li>
                             <li>Firestore</li>
@@ -242,7 +241,7 @@
                         <h3>Blade of Lumora</h3>
                         <p class="project-summary">Built a Unity action platformer with combat and enemy AI in a dark forest.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=cs&amp;theme=light" alt="" width="16" height="16" loading="lazy">C#</li>
+                            <li>C#</li>
                             <li>Unity</li>
                         </ul>
                         <div class="project-actions">
@@ -260,7 +259,7 @@
                         <h3>PBKDF2 CryptoSuite</h3>
                         <p class="project-summary">Built a browser demo that derives password-based keys for text encryption and decryption.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=js&amp;theme=light" alt="" width="16" height="16" loading="lazy">JavaScript</li>
+                            <li>JavaScript</li>
                             <li>Node.js</li>
                             <li>Tailwind CSS</li>
                             <li>PBKDF2</li>
@@ -327,7 +326,7 @@
                         <h3>Pustaka Digital</h3>
                         <p class="project-summary">Built a Node.js backend that connects Express routes to MySQL through Sequelize.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=js&amp;theme=light" alt="" width="16" height="16" loading="lazy">JavaScript</li>
+                            <li>JavaScript</li>
                             <li>Node.js</li>
                             <li>Express</li>
                             <li>Sequelize</li>
@@ -346,7 +345,7 @@
                         <h3>Komdatjar</h3>
                         <p class="project-summary">Visualized network traffic in 3D by source IP, label, and timestamp.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
+                            <li>Python</li>
                             <li>Streamlit</li>
                             <li>Data visualization</li>
                         </ul>
@@ -363,7 +362,7 @@
                         <h3>Coffee Shop Cashier System</h3>
                         <p class="project-summary">Used object-oriented Java to model caf&#233; menu items and orders in a cashier application.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="" width="16" height="16" loading="lazy">Java</li>
+                            <li>Java</li>
                             <li>Object-oriented programming</li>
                         </ul>
                         <div class="project-actions">
@@ -379,7 +378,7 @@
                         <h3>PBKDF2 in Python</h3>
                         <p class="project-summary">Built a Streamlit demo of PBKDF2 key derivation and text encryption and decryption.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
-                            <li><img src="https://skillicons.dev/icons?i=py&amp;theme=light" alt="" width="16" height="16" loading="lazy">Python</li>
+                            <li>Python</li>
                             <li>Streamlit</li>
                             <li>PBKDF2</li>
                         </ul>
@@ -397,7 +396,7 @@
 
     <section id="about" class="py-16 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-heading mb-12" data-greeter="about">
+            <div class="section-heading mb-12" data-greeter="about" data-greeter-side="left" data-greeter-message="Get to know me.">
                 <h2 class="text-3xl font-bold section-title">About Me</h2>
             </div>
             <div class="flex flex-col md:flex-row">
@@ -408,7 +407,7 @@
                     <p class="text-gray-600">Outside of coding, I enjoy Counter-Strike and spending time on Discord.</p>
                 </div>
                 <div class="md:w-1/2">
-                    <div class="section-heading mb-4" data-greeter="education">
+                    <div class="section-heading mb-4" data-greeter="education" data-greeter-side="right" data-greeter-message="Here’s what I studied.">
                         <h3 id="education" class="text-2xl font-semibold">My Education</h3>
                     </div>
                     <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
@@ -441,7 +440,7 @@
 
     <section id="experience" class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-heading mb-12" data-greeter="experience">
+            <div class="section-heading mb-12" data-greeter="experience" data-greeter-side="left" data-greeter-message="Here’s how I contributed.">
                 <h2 class="text-3xl font-bold section-title">Experience</h2>
             </div>
             <div class="relative">
@@ -467,7 +466,7 @@
 
     <section id="publications" class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-heading mb-12" data-greeter="publications">
+            <div class="section-heading mb-12" data-greeter="publications" data-greeter-side="right" data-greeter-message="Explore my research.">
                 <h2 class="text-3xl font-bold section-title">Research Publications</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -489,62 +488,100 @@
 
     <section id="skills" class="py-16 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-heading mb-12" data-greeter="skills">
+            <div class="section-heading mb-12" data-greeter="skills" data-greeter-side="left" data-greeter-message="See the tools I use.">
                 <h2 class="text-3xl font-bold section-title">Skills</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-code text-emerald-700 mr-3"></i> Programming & Languages</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Python</span> <span class="skill-tag">Dart</span> <span class="skill-tag">JavaScript</span> <span class="skill-tag">Java</span> <span class="skill-tag">C#</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&amp;logo=python&amp;logoColor=blue" alt="Python" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&amp;logo=dart&amp;logoColor=white" alt="Dart" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&amp;logo=javascript&amp;logoColor=F7DF1E" alt="JavaScript" height="28" loading="lazy">
+                        <span class="skill-badge skill-badge-text">Java</span>
+                        <span class="skill-badge skill-badge-text">C#</span>
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-brain text-emerald-700 mr-3"></i> AI/ML Stack</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">LangChain</span> <span class="skill-tag">RAG</span> <span class="skill-tag">Google Gemini API</span>
-                        <span class="skill-tag">Multilingual-E5 Embeddings</span> <span class="skill-tag">Generative AI</span> <span class="skill-tag">Qdrant</span>
-                        <span class="skill-tag">ML Pipelines</span> <span class="skill-tag">LangGraph</span> <span class="skill-tag">Hugging Face</span>
-                        <span class="skill-tag">PyTorch</span> <span class="skill-tag">TensorFlow</span> <span class="skill-tag">scikit-learn</span> <span class="skill-tag">FAISS</span> <span class="skill-tag">Pandas</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/langchain-1C3C3C?style=for-the-badge&amp;logo=langchain&amp;logoColor=white" alt="LangChain" height="28" loading="lazy">
+                        <span class="skill-badge skill-badge-text">RAG</span>
+                        <span class="skill-badge skill-badge-text">Google Gemini API</span>
+                        <span class="skill-badge skill-badge-text">Multilingual-E5 Embeddings</span>
+                        <span class="skill-badge skill-badge-text">Generative AI</span>
+                        <span class="skill-badge skill-badge-text">Qdrant</span>
+                        <span class="skill-badge skill-badge-text">ML Pipelines</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/langgraph-1C3C3C?style=for-the-badge&amp;logo=langgraph&amp;logoColor=white" alt="LangGraph" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/-HuggingFace-FDEE21?style=for-the-badge&amp;logo=HuggingFace&amp;logoColor=black" alt="Hugging Face" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&amp;logo=tensorflow&amp;logoColor=white" alt="TensorFlow" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/scikit_learn-F7931E?style=for-the-badge&amp;logo=scikit-learn&amp;logoColor=white" alt="scikit-learn" height="28" loading="lazy">
+                        <span class="skill-badge skill-badge-text">FAISS</span>
+                        <span class="skill-badge skill-badge-text">Pandas</span>
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-toolbox text-emerald-700 mr-3"></i> Frameworks & Tools</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">FastAPI</span> <span class="skill-tag">Flutter</span> <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">Node.js</span> <span class="skill-tag">Streamlit</span> <span class="skill-tag">Unity</span> <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Postman</span> <span class="skill-tag">npm</span> <span class="skill-tag">pytest</span> <span class="skill-tag">JWT</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/fastapi-109989?style=for-the-badge&amp;logo=FASTAPI&amp;logoColor=white" alt="FastAPI" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&amp;logo=flutter&amp;logoColor=white" alt="Flutter" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/firebase-ffca28?style=for-the-badge&amp;logo=firebase&amp;logoColor=black" alt="Firebase" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Node%20js-339933?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&amp;logo=Streamlit&amp;logoColor=white" alt="Streamlit" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Unity-100000?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Unity" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&amp;logo=figma&amp;logoColor=white" alt="Figma" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&amp;logo=Postman&amp;logoColor=white" alt="Postman" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&amp;logo=npm&amp;logoColor=white" alt="npm" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/PyTest-0A9EDC?style=for-the-badge&amp;logo=pytest&amp;logoColor=white" alt="pytest" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&amp;logo=JSON%20web%20tokens&amp;logoColor=white" alt="JWT" height="28" loading="lazy">
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-database text-emerald-700 mr-3"></i> Databases &amp; Messaging</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Supabase</span> <span class="skill-tag">MySQL</span> <span class="skill-tag">MongoDB</span> <span class="skill-tag">PostgreSQL</span> <span class="skill-tag">RabbitMQ</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/Supabase-181818?style=for-the-badge&amp;logo=supabase&amp;logoColor=white" alt="Supabase" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&amp;logo=mysql&amp;logoColor=white" alt="MySQL" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&amp;logo=mongodb&amp;logoColor=white" alt="MongoDB" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/rabbitmq-%23FF6600.svg?&amp;style=for-the-badge&amp;logo=rabbitmq&amp;logoColor=white" alt="RabbitMQ" height="28" loading="lazy">
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-server text-emerald-700 mr-3"></i> DevOps</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Git</span> <span class="skill-tag">Docker</span> <span class="skill-tag">Docker Compose</span> <span class="skill-tag">Kubernetes</span> <span class="skill-tag">CI/CD</span> <span class="skill-tag">ngrok</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/GIT-E44C30?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker Compose" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Kubernetes-3069DE?style=for-the-badge&amp;logo=kubernetes&amp;logoColor=white" alt="Kubernetes" height="28" loading="lazy">
+                        <span class="skill-badge skill-badge-text">CI/CD</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/ngrok-140648?style=for-the-badge&amp;logo=Ngrok&amp;logoColor=white" alt="ngrok" height="28" loading="lazy">
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-language text-emerald-700 mr-3"></i> Languages</h3>
-                    <h4 class="font-medium">Indonesian: <span class="skill-tag">Native</span></h4>
-                    <h4 class="font-medium mt-2">English: <span class="skill-tag">Intermediate</span></h4>
+                    <h4 class="font-medium">Indonesian: <span class="skill-badge skill-badge-text">Native</span></h4>
+                    <h4 class="font-medium mt-2">English: <span class="skill-badge skill-badge-text">Intermediate</span></h4>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-laptop-code text-emerald-700 mr-3" aria-hidden="true"></i> Editors &amp; IDEs</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Visual Studio Code</span> <span class="skill-tag">Visual Studio</span> <span class="skill-tag">Zed</span>
-                        <span class="skill-tag">IntelliJ IDEA (JetBrains)</span> <span class="skill-tag">Android Studio</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/VSCode-0078D4?style=for-the-badge&amp;logo=visual%20studio%20code&amp;logoColor=white" alt="Visual Studio Code" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge&amp;logo=visual%20studio&amp;logoColor=white" alt="Visual Studio" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Zed-white?style=for-the-badge&amp;logo=zedindustries&amp;logoColor=084CCF" alt="Zed" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/IntelliJ_IDEA-000000.svg?style=for-the-badge&amp;logo=intellij-idea&amp;logoColor=white" alt="IntelliJ IDEA (JetBrains)" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&amp;logo=android-studio&amp;logoColor=white" alt="Android Studio" height="28" loading="lazy">
                     </div>
                 </div>
                 <div class="bg-white p-6 rounded-lg shadow-sm">
                     <h3 class="text-xl font-semibold mb-6 flex items-center"><i class="fas fa-graduation-cap text-emerald-700 mr-3" aria-hidden="true"></i> Learning Platforms</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag">Udemy</span> <span class="skill-tag">W3Schools</span> <span class="skill-tag">Progate</span>
-                        <span class="skill-tag">Coursera</span> <span class="skill-tag">freeCodeCamp</span> <span class="skill-tag">HackerRank</span>
+                        <img class="skill-badge" src="https://img.shields.io/badge/Udemy-A100FF?style=for-the-badge&amp;logo=Udemy&amp;logoColor=white" alt="Udemy" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/W3Schools-04AA6D?style=for-the-badge&amp;logo=W3Schools&amp;logoColor=white" alt="W3Schools" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Progate-380953?style=for-the-badge&amp;logo=progate&amp;logoColor=white" alt="Progate" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/Coursera-0056D2?style=for-the-badge&amp;logo=Coursera&amp;logoColor=white" alt="Coursera" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/freecodecamp-27273D?style=for-the-badge&amp;logo=freecodecamp&amp;logoColor=white" alt="freeCodeCamp" height="28" loading="lazy">
+                        <img class="skill-badge" src="https://img.shields.io/badge/-Hackerrank-2EC866?style=for-the-badge&amp;logo=HackerRank&amp;logoColor=white" alt="HackerRank" height="28" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -561,7 +598,7 @@
 
     <section class="py-16 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="section-heading mb-12" data-greeter="achievements">
+            <div class="section-heading mb-12" data-greeter="achievements" data-greeter-side="right" data-greeter-message="From FIK FAIR to PIMNAS.">
                 <h2 class="text-3xl font-bold section-title">Achievements</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -586,7 +623,7 @@
 
     <section id="cta" class="bg-slate-900">
     <div class="max-w-4xl mx-auto text-center py-16 px-4 sm:px-6 lg:px-8">
-        <div class="section-heading contact-heading" data-greeter="contact">
+        <div class="section-heading contact-heading" data-greeter="contact" data-greeter-side="left" data-greeter-message="Let’s work together!">
             <h2 class="text-3xl md:text-4xl font-bold text-white">Interested in working together?</h2>
         </div>
         <p class="text-lg text-slate-300 mt-4 mb-8">
@@ -639,7 +676,6 @@
             </form>
         </div>
         <img src="assets/images/Foto%20Wisuda%20Final.jpeg" alt="Rezka Al Maghribi in a black suit and tie" width="1600" height="1194" loading="lazy" class="profile-photo-full">
-        <a href="assets/images/Foto%20Wisuda%20Final.jpeg" target="_blank" rel="noopener noreferrer" class="profile-photo-original">Open original image (1600 × 1194)</a>
     </dialog>
 
     <dialog id="project-modal" aria-labelledby="modal-title">

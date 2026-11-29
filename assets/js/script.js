@@ -190,10 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const profilePhoto = document.getElementById('profile-photo-dialog');
     const profilePhotoTrigger = document.querySelector('.profile-photo-trigger');
     if (profilePhoto && profilePhotoTrigger) {
-        profilePhotoTrigger.addEventListener('click', (event) => {
-            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            if (typeof profilePhoto.showModal !== 'function') return;
-            event.preventDefault();
+        profilePhotoTrigger.addEventListener('click', () => {
             profilePhoto.showModal();
         });
     }
@@ -211,21 +208,111 @@ document.addEventListener('DOMContentLoaded', function() {
             }, { threshold: 0.65 })
             : null;
 
+        let openGreeting;
+        function closeGreeting() {
+            if (!openGreeting) return;
+            openGreeting.actions.hidden = true;
+            openGreeting.trigger.setAttribute('aria-expanded', 'false');
+            openGreeting = undefined;
+        }
+
+        document.addEventListener('pointerdown', (event) => {
+            if (openGreeting && !openGreeting.controls.contains(event.target)) closeGreeting();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && openGreeting) {
+                openGreeting.trigger.focus({ preventScroll: true });
+                closeGreeting();
+            }
+        });
+
         document.querySelectorAll('[data-greeter]').forEach((host) => {
             const greeting = document.createElement('div');
             greeting.className = 'section-greeter';
-            greeting.setAttribute('aria-hidden', 'true');
 
             const message = document.createElement('span');
             message.className = 'greeter-message';
-            message.textContent = 'Hi there, welcome!';
+            message.textContent = host.dataset.greeterMessage;
+            message.setAttribute('aria-live', 'polite');
 
-            const pose = document.createElement('div');
-            pose.className = 'greeter-pose';
-            const costume = studentFigure.cloneNode(true);
+            const controls = document.createElement('div');
+            controls.className = 'greeter-controls';
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'greeter-pose';
+            trigger.setAttribute('aria-label', 'Interact with the character in ' + (host.querySelector('h2, h3')?.textContent || 'Home'));
+            trigger.setAttribute('aria-expanded', 'false');
+
+            const costume = document.createElement('span');
             costume.className = 'section-student';
-            pose.append(costume);
-            greeting.append(message, pose);
+            costume.append(...[...studentFigure.children].map((part) => part.cloneNode(true)));
+            const reactor = document.createElement('span');
+            reactor.className = 'greeter-reactor';
+            reactor.setAttribute('aria-hidden', 'true');
+            reactor.append(costume);
+            trigger.append(reactor);
+
+            const actions = document.createElement('div');
+            actions.className = 'greeter-actions';
+            actions.id = 'greeter-actions-' + host.dataset.greeter;
+            actions.hidden = true;
+            trigger.setAttribute('aria-controls', actions.id);
+            const panel = { controls, trigger, actions };
+            let reactionTimer;
+            let replyTimer;
+
+            function react(reaction, reply) {
+                if (greeting.dataset.reaction !== reaction) {
+                    clearTimeout(reactionTimer);
+                    greeting.dataset.reaction = reaction;
+                    reactionTimer = setTimeout(() => delete greeting.dataset.reaction, 650);
+                }
+                if (reply) {
+                    clearTimeout(replyTimer);
+                    message.textContent = reply;
+                    replyTimer = setTimeout(() => {
+                        message.textContent = host.dataset.greeterMessage;
+                    }, 1600);
+                }
+            }
+
+            [
+                { label: 'Wave', reaction: 'wave', reply: 'Nice to meet you!' },
+                { label: 'Jump', reaction: 'jump', reply: 'Whee!' },
+            ].forEach(({ label, reaction, reply }) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = label;
+                button.addEventListener('click', () => react(reaction, reply));
+                actions.append(button);
+            });
+            trigger.addEventListener('pointerenter', (event) => {
+                if (event.pointerType === 'mouse' && actions.hidden) react('tickle');
+            });
+            trigger.addEventListener('click', () => {
+                if (openGreeting === panel) {
+                    closeGreeting();
+                    return;
+                }
+                closeGreeting();
+                greetingObserver?.unobserve(greeting);
+                greeting.classList.remove('is-greeting');
+                actions.hidden = false;
+                trigger.setAttribute('aria-expanded', 'true');
+                openGreeting = panel;
+            });
+            controls.addEventListener('focusout', (event) => {
+                if (openGreeting === panel && !controls.contains(event.relatedTarget)) closeGreeting();
+            });
+
+            const stage = document.createElement('div');
+            stage.className = 'greeter-stage';
+            stage.addEventListener('animationend', (event) => {
+                if (event.target === stage && event.animationName === 'greeter-path') greeting.classList.remove('is-greeting');
+            });
+            controls.append(trigger, actions);
+            stage.append(message, controls);
+            greeting.append(stage);
             host.append(greeting);
             greetingObserver?.observe(greeting);
         });
