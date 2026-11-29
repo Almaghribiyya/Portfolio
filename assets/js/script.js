@@ -352,10 +352,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalImage = document.getElementById('modal-image');
         const modalTags = document.getElementById('modal-tags');
         const modalButtons = document.getElementById('modal-buttons');
-        const caseStudy = document.getElementById('quran-case-study');
-        const demo = document.getElementById('quran-demo-video');
+        const caseStudies = [...modal.querySelectorAll('.case-study[id]')];
+        const demos = [...modal.querySelectorAll('.case-study video')];
 
-        caseStudy.querySelectorAll('[data-demo-time]').forEach((button) => {
+        modal.querySelectorAll('[data-demo-time]').forEach((button) => {
+            const demo = document.getElementById(button.getAttribute('aria-controls'));
             button.addEventListener('click', () => {
                 demo.currentTime = Number(button.dataset.demoTime);
                 demo.play().catch(() => {
@@ -369,17 +370,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
         });
-        modal.addEventListener('close', () => demo.pause());
+        modal.addEventListener('close', () => demos.forEach((demo) => demo.pause()));
 
         projectCards.forEach((card) => {
             card.querySelector('.view-details-btn').addEventListener('click', () => {
                 const title = card.querySelector('h3').textContent;
                 const image = card.querySelector('.project-card-image');
+                const caseStudyId = card.dataset.caseStudy;
                 modalTitle.textContent = title;
                 modalDesc.textContent = card.dataset.projectDescription;
-                caseStudy.hidden = card.dataset.caseStudy !== caseStudy.id;
-                modalImage.parentElement.hidden = !image;
-                if (image) {
+                caseStudies.forEach((caseStudy) => {
+                    caseStudy.hidden = caseStudy.id !== caseStudyId;
+                });
+                modalImage.parentElement.hidden = !image || Boolean(caseStudyId);
+                if (!modalImage.parentElement.hidden) {
                     modalImage.src = image.src;
                     modalImage.alt = image.alt;
                 } else {

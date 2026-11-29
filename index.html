@@ -216,7 +216,8 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-category="android" data-project-description="The Book Archive and Highlight Library app included role-based access, book management, bookmarks, reading history, profiles, and light, dark, and system themes. It used Firebase Authentication, Cloud Firestore, Android Jetpack, Material Design 3, and Glide.">
+                <article class="project-card" data-category="android" data-case-study="bahlil-case-study" data-project-image="assets/images/bahlil_logo.png" data-project-description="The Book Archive and Highlight Library app included role-based access, book management, bookmarks, reading history, profiles, and light, dark, and system themes. It used Firebase Authentication, Cloud Firestore, Android Jetpack, Material Design 3, and Glide.">
+                    <img src="assets/images/bahlil_logo.png" alt="BAHLIL app logo" loading="lazy" class="project-card-image project-card-logo">
                     <div class="project-card-body">
                         <p class="project-role">Project Manager &amp; Developer</p>
                         <h3>BAHLIL</h3>
@@ -228,7 +229,7 @@
                             <li>Firestore</li>
                         </ul>
                         <div class="project-actions">
-                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Details</button>
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">Watch Demo &amp; View Details</button>
                             <a href="https://github.com/Almaghribiyya/BAHLIL" target="_blank" rel="noopener noreferrer" data-modal-link>GitHub</a>
                         </div>
                     </div>
@@ -252,8 +253,8 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-category="security web" data-project-description="The web app demonstrates PBKDF2 key derivation with random salts and an interface for encrypting and decrypting text." data-project-image="assets/images/pbkdf2.png">
-                    <img src="assets/images/pbkdf2.png" alt="Screenshot of PBKDF2 CryptoSuite" loading="lazy" class="project-card-image">
+                <article class="project-card" data-category="security web" data-project-description="The web app demonstrates PBKDF2 key derivation with random salts and an interface for encrypting and decrypting text." data-project-image="assets/images/pbkdf2.png?v=2">
+                    <img src="assets/images/pbkdf2.png?v=2" alt="PBKDF2 CryptoSuite's key derivation overview" loading="lazy" class="project-card-image">
                     <div class="project-card-body">
                         <p class="project-role">Web Development</p>
                         <h3>PBKDF2 CryptoSuite</h3>
@@ -419,7 +420,7 @@
                                 <h4 class="font-semibold">Universitas Pembangunan Nasional Veteran Jakarta</h4>
                                 <p class="text-gray-600">Bachelor of Informatics (S.Kom) · GPA 3.87/4.00</p>
                                 <p class="text-gray-500 text-sm">2022 – 2026</p>
-                                <p class="text-gray-600 text-sm mt-2"><strong>Relevant coursework:</strong> Programming, data structures and algorithms, object-oriented programming, artificial intelligence, data science, generative AI, UI/UX design, project management, microservices, and workflow automation.</p>
+                                <p class="text-gray-600 text-sm mt-2"><strong>Relevant coursework:</strong> Relevant Coursework: Programming, Data Structures and Algorithms, Object-Oriented Programming, Artificial Intelligence, Data Science, Generative AI, UI/UX Design, Project Management, Microservices, and Workflow Automation.</p>
                             </div>
                         </div>
                             <div class="flex items-start">
@@ -725,6 +726,28 @@
                 <div><dt>Expert rating</dt><dd>3.8/4.0</dd></div>
             </dl>
             <p>Faithfulness was the lowest of the three RAGAS scores. A next step is to review which claims in generated answers lack support from the retrieved verses.</p>
+        </div>
+        <div id="bahlil-case-study" class="case-study" hidden>
+            <section class="case-study-demo" aria-labelledby="bahlil-demo-title">
+                <div class="case-study-demo-intro">
+                    <h3 id="bahlil-demo-title">BAHLIL walkthrough</h3>
+                    <p class="case-study-demo-meta">1 min 21 sec · Indonesian interface</p>
+                    <p id="bahlil-demo-summary">Browse the catalogue, open a book, revisit bookmarks and reading history, and see the admin form for adding books.</p>
+                </div>
+                <div class="case-study-player">
+                    <video id="bahlil-demo-video" controls playsinline preload="none" tabindex="0"
+                        poster="assets/media/bahlil-demo-poster.webp" aria-labelledby="bahlil-demo-title" aria-describedby="bahlil-demo-summary">
+                        <source src="assets/media/bahlil-demo.mp4" type="video/mp4">
+                        <a href="assets/media/bahlil-demo.mp4">Open the BAHLIL walkthrough</a>
+                    </video>
+                </div>
+                <ul class="case-study-chapters" aria-label="BAHLIL walkthrough chapters">
+                    <li><button type="button" data-demo-time="0" aria-controls="bahlil-demo-video"><time datetime="PT0S">0:00</time> Browse and search</button></li>
+                    <li><button type="button" data-demo-time="36" aria-controls="bahlil-demo-video"><time datetime="PT36S">0:36</time> Open and read a book</button></li>
+                    <li><button type="button" data-demo-time="57" aria-controls="bahlil-demo-video"><time datetime="PT57S">0:57</time> Bookmarks and history</button></li>
+                    <li><button type="button" data-demo-time="70" aria-controls="bahlil-demo-video"><time datetime="PT70S">1:10</time> Admin book form</button></li>
+                </ul>
+            </section>
         </div>
         <ul class="project-stack" id="modal-tags" aria-label="Project technologies and methods"></ul>
         <div class="flex flex-wrap gap-4 mt-6" id="modal-buttons" hidden></div>

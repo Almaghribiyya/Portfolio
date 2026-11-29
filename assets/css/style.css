@@ -1434,7 +1434,7 @@ input:focus, textarea:focus {
 .case-study-player video {
     display: block;
     width: 100%;
-    aspect-ratio: 9 / 20;
+    aspect-ratio: auto 9 / 20;
     max-height: 52dvh;
     object-fit: contain;
 }
@@ -1546,6 +1546,11 @@ input:focus, textarea:focus {
     object-fit: cover;
     border-radius: 0.3rem;
     display: block;
+}
+
+.project-card-logo {
+    border: 1px solid #dbe4dc;
+    background: #fff;
 }
 
 /* .modal-image-container */
