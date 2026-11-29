@@ -21,5 +21,3 @@ A modern, responsive personal portfolio website showcasing my projects, skills, 
 
 
 ## 🌟 View the portfolio: https://almaghribiyya-portfolio.vercel.app
-
-## Built with ❤️ by Muhammad Rezka Al Maghribi
