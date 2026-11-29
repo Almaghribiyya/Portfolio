@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const ladderNavigation = document.querySelector('.ladder-navigation');
     const ladderChat = document.querySelector('.ladder-chat');
     const ladderMenu = document.getElementById('ladder-menu');
+    const student = ladder?.querySelector('.ladder-student');
+    const nav = document.querySelector('.nav-shell');
     let menuPinned = false;
     let menuCloseTimer;
 
@@ -28,6 +30,26 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
+    function positionLadderNavigation() {
+        if (!student || !ladderNavigation || !ladderChat || !ladderMenu || ladder.hidden) return;
+
+        const safeTop = Math.max(0, nav?.getBoundingClientRect().bottom ?? 0) + 8;
+        const safeBottom = window.innerHeight - 8;
+        const aboveStudent = student.getBoundingClientRect().top - ladderChat.offsetHeight - 8;
+        ladderNavigation.classList.toggle('is-below-student', aboveStudent < safeTop);
+
+        const trigger = ladderChat.getBoundingClientRect();
+        ladderNavigation.classList.toggle('tooltip-below', trigger.top < safeTop + 32);
+        if (ladderMenu.hidden) return;
+
+        ladderMenu.style.maxHeight = Math.max(0, safeBottom - safeTop) + 'px';
+        const menuHeight = ladderMenu.offsetHeight;
+        const preferredTop = trigger.top + menuHeight > safeBottom ? trigger.bottom - menuHeight : trigger.top;
+        const menuTop = Math.max(safeTop, Math.min(preferredTop, safeBottom - menuHeight));
+        ladderMenu.style.setProperty('--ladder-menu-offset', menuTop - trigger.top + 'px');
+        ladderMenu.classList.toggle('is-scrollable', ladderMenu.scrollHeight > ladderMenu.clientHeight);
+    }
+
     if (ladderNavigation && ladderChat && ladderMenu) {
         function openLadderMenu() {
             clearTimeout(menuCloseTimer);
@@ -35,9 +57,7 @@ document.addEventListener('DOMContentLoaded', function() {
             ladderMenu.hidden = false;
             ladderChat.setAttribute('aria-expanded', 'true');
 
-            const triggerTop = ladderChat.getBoundingClientRect().top;
-            const menuHeight = ladderMenu.offsetHeight;
-            ladderMenu.classList.toggle('opens-up', triggerTop + menuHeight > window.innerHeight - 8 && triggerTop > menuHeight);
+            positionLadderNavigation();
         }
 
         ladderNavigation.addEventListener('pointerenter', (event) => {
@@ -73,8 +93,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Match the character's position to the page position between section headings.
-    if (ladder && ladderMenu && ladderStart) {
-        const student = ladder.querySelector('.ladder-student');
+    if (ladder && ladderMenu && ladderStart && student) {
         const destinations = [...ladderMenu.querySelectorAll('a[href^="#"]:not([href="#home"])')]
             .map((link) => document.getElementById(link.hash.slice(1)))
             .filter(Boolean);
@@ -125,6 +144,7 @@ document.addEventListener('DOMContentLoaded', function() {
             ladder.style.top = firstRung + 'px';
             ladder.style.height = stops[stops.length - 1].travel + studentHeight + 'px';
             placeStudent();
+            positionLadderNavigation();
         }
 
         document.body.classList.add('has-site-ladder');
@@ -140,6 +160,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     clearTimeout(idleTimer);
                     idleTimer = setTimeout(() => ladder.classList.remove('is-climbing'), 160);
                 }
+                positionLadderNavigation();
             });
         }, { passive: true });
         window.addEventListener('resize', measureLadder);
@@ -147,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const observer = new ResizeObserver(measureLadder);
             observer.observe(document.body);
             observer.observe(ladderStart);
+            if (nav) observer.observe(nav);
         }
     }
 
@@ -457,7 +479,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Combined On Scroll Functions
-    const nav = document.querySelector('.nav-shell');
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 

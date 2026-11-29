@@ -221,6 +221,11 @@ html {
     pointer-events: auto;
 }
 
+.ladder-navigation.is-below-student {
+    top: calc(62px * var(--student-scale) + 0.45rem);
+    bottom: auto;
+}
+
 .ladder-chat {
     position: relative;
     display: grid;
@@ -253,6 +258,11 @@ html {
     font-weight: 700;
     white-space: nowrap;
     pointer-events: none;
+}
+
+.ladder-navigation.tooltip-below .ladder-chat-tooltip {
+    top: calc(100% + 0.4rem);
+    bottom: auto;
 }
 
 .ladder-chat:focus-visible .ladder-chat-tooltip {
@@ -302,7 +312,7 @@ html {
 .ladder-menu {
     position: absolute;
     inset-inline-end: calc(100% + 0.45rem);
-    top: 0;
+    top: var(--ladder-menu-offset, 0px);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: min(20rem, calc(100vw - 4.5rem));
@@ -321,16 +331,14 @@ html {
     display: none;
 }
 
-.ladder-menu.opens-up {
-    top: auto;
-    bottom: 0;
-    transform-origin: right bottom;
+.ladder-menu.is-scrollable {
+    overflow-y: auto;
 }
 
 .ladder-menu::before {
     content: '';
     position: absolute;
-    top: 1rem;
+    top: clamp(0.3rem, calc(1rem - var(--ladder-menu-offset, 0px)), calc(100% - 0.9rem));
     right: -0.3rem;
     width: 0.55rem;
     height: 0.55rem;
@@ -338,11 +346,6 @@ html {
     border-right: 1px solid #a6c4af;
     background: #edf5eb;
     transform: rotate(45deg);
-}
-
-.ladder-menu.opens-up::before {
-    top: auto;
-    bottom: 1rem;
 }
 
 /* Keep the path from the icon to the links hoverable. */
@@ -1553,10 +1556,15 @@ input:focus, textarea:focus {
     background: #fff;
 }
 
+.project-card-image-fit {
+    object-fit: contain;
+    background: #f5f3ec;
+    border: 1px solid #dbe4dc;
+}
+
 /* .modal-image-container */
 .modal-image-container {
     width: 100%;
-    max-height: 270px;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -1567,8 +1575,10 @@ input:focus, textarea:focus {
 
 /* .modal-image-container img */
 .modal-image-container img {
+    width: auto;
+    height: auto;
     max-width: 100%;
-    max-height: 100%;
+    max-height: min(52dvh, 420px);
     display: block;
     object-fit: contain;
 }
