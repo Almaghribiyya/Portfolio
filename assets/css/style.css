@@ -838,6 +838,19 @@ input:focus, textarea:focus {
     font-size: clamp(1.6rem, 4vw, 2.35rem);
 }
 
+.project-featured-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.project-app-icon {
+    width: clamp(2.75rem, 6vw, 4rem);
+    height: auto;
+    flex: 0 0 auto;
+    border-radius: 0.75rem;
+}
+
 .project-metrics {
     margin: 0;
     padding: clamp(1rem, 3vw, 1.5rem);
@@ -947,6 +960,96 @@ input:focus, textarea:focus {
     color: #213a2b;
     font-size: 1rem;
     font-weight: 800;
+}
+
+.case-study-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+    grid-template-areas: "player intro" "player chapters";
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    gap: 0.7rem clamp(0.8rem, 3vw, 1.3rem);
+    padding: 0.7rem;
+    margin-bottom: 1rem;
+    border-radius: 0.55rem;
+    background: #e5efe7;
+}
+
+.case-study-player {
+    grid-area: player;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #071e20;
+}
+
+.case-study-player video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 20;
+    max-height: 52dvh;
+    object-fit: contain;
+}
+
+.case-study-demo-intro {
+    grid-area: intro;
+    align-self: end;
+}
+
+.case-study-demo-meta {
+    color: #486150;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+}
+
+.case-study-chapters {
+    grid-area: chapters;
+    align-self: start;
+    display: grid;
+    gap: 0.3rem;
+}
+
+.case-study-chapters button {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.42rem 0.6rem;
+    border: 1px solid #c8d9ce;
+    border-radius: 0.4rem;
+    background: #f9fcf9;
+    color: #214e34;
+    text-align: left;
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.case-study-chapters button:hover {
+    background: #d6ebdb;
+}
+
+.case-study-chapters time {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 620px) {
+    .case-study-demo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "player" "chapters";
+        grid-template-rows: auto;
+    }
+
+    .case-study-player {
+        width: min(100%, 12rem);
+        justify-self: center;
+    }
+
+    .case-study-player video {
+        max-height: 45dvh;
+    }
 }
 
 .case-study-flow,

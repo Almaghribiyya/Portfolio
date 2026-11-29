@@ -141,8 +141,13 @@
             <div class="projects-grid" id="projects-grid">
                 <article class="project-card project-featured" data-category="ai android" data-case-study="quran-case-study" data-project-description="For my thesis, I built an Android app that uses retrieval-augmented generation to answer questions about the Qur’an. I developed the Flutter interface and FastAPI backend, and used Firebase for authentication and storage.">
                     <div class="project-card-body">
-                        <p class="project-role">Thesis &#183; Full-stack Developer</p>
-                        <h3>Qur&#8217;an Question Answering System</h3>
+                        <div class="project-featured-heading">
+                            <img src="assets/images/app_icon.png" alt="" width="64" height="64" class="project-app-icon" loading="lazy">
+                            <div>
+                                <p class="project-role">Thesis &#183; Full-stack Developer</p>
+                                <h3>Qur&#8217;an Question Answering System</h3>
+                            </div>
+                        </div>
                         <p class="project-summary">Built an Android app that answers questions by retrieving relevant verses from all 114 surahs in the Ministry of Religious Affairs&#8217; Qur&#8217;an dataset.</p>
                         <ul class="project-stack" aria-label="Project technologies and methods">
                             <li class="language-badge">Dart</li>
@@ -156,7 +161,7 @@
                             <li>Firebase</li>
                         </ul>
                         <div class="project-actions">
-                            <button type="button" class="view-details-btn" aria-haspopup="dialog">View Case Study</button>
+                            <button type="button" class="view-details-btn" aria-haspopup="dialog">Watch Demo &amp; View Case Study</button>
                         </div>
                     </div>
                     <dl class="project-metrics">
@@ -633,10 +638,30 @@
         </div>
         <p id="modal-desc" class="text-gray-600 mb-4"></p>
         <div id="quran-case-study" class="case-study" hidden>
+            <section class="case-study-demo" aria-labelledby="quran-demo-title">
+                <div class="case-study-demo-intro">
+                    <h3 id="quran-demo-title">Qur’an RAG walkthrough</h3>
+                    <p class="case-study-demo-meta">1 min 08 sec · Indonesian interface</p>
+                    <p id="quran-demo-summary">Follow a question about lessons from Prophet Muhammad’s story in the Qur’an, then see how the app displays the answer and its verse references.</p>
+                </div>
+                <div class="case-study-player">
+                    <video id="quran-demo-video" controls playsinline preload="none" tabindex="0"
+                        poster="assets/media/quran-rag-demo-poster.webp" aria-labelledby="quran-demo-title" aria-describedby="quran-demo-summary">
+                        <source src="assets/media/quran-rag-demo.mp4" type="video/mp4">
+                        <a href="assets/media/quran-rag-demo.mp4">Open the Qur’an RAG walkthrough</a>
+                    </video>
+                </div>
+                <ul class="case-study-chapters" aria-label="Walkthrough chapters">
+                    <li><button type="button" data-demo-time="0" aria-controls="quran-demo-video"><time datetime="PT0S">0:00</time> App guide</button></li>
+                    <li><button type="button" data-demo-time="18" aria-controls="quran-demo-video"><time datetime="PT18S">0:18</time> Ask a question</button></li>
+                    <li><button type="button" data-demo-time="36" aria-controls="quran-demo-video"><time datetime="PT36S">0:36</time> Read the answer</button></li>
+                    <li><button type="button" data-demo-time="49" aria-controls="quran-demo-video"><time datetime="PT49S">0:49</time> Open verse references</button></li>
+                </ul>
+            </section>
             <h3>From question to answer</h3>
             <ol class="case-study-flow">
                 <li><strong>Ask</strong><span>The user asks a question in the Flutter app. FastAPI receives the query.</span></li>
-                <li><strong>Retrieve</strong><span>Qdrant searches 6,236 verses from 114 surahs using multilingual-e5-base embeddings and an HNSW index.</span></li>
+                <li><strong>Retrieve</strong><span>Qdrant uses built-in similarity search to retrieve 6,236 verses across 114 surahs using multilingual-e5-base embeddings.</span></li>
                 <li><strong>Generate</strong><span>LangChain passes the retrieved verses to Gemini 2.5 Flash as context for the answer.</span></li>
             </ol>
             <h3>Evaluation</h3>

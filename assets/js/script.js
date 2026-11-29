@@ -228,6 +228,23 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalTags = document.getElementById('modal-tags');
         const modalButtons = document.getElementById('modal-buttons');
         const caseStudy = document.getElementById('quran-case-study');
+        const demo = document.getElementById('quran-demo-video');
+
+        caseStudy.querySelectorAll('[data-demo-time]').forEach((button) => {
+            button.addEventListener('click', () => {
+                demo.currentTime = Number(button.dataset.demoTime);
+                demo.play().catch(() => {
+                    if (modal.open) demo.focus();
+                });
+                const playerBounds = demo.getBoundingClientRect();
+                const modalBounds = modal.getBoundingClientRect();
+                if (playerBounds.top < modalBounds.top || playerBounds.bottom > modalBounds.bottom) {
+                    demo.focus({ preventScroll: true });
+                    demo.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+                }
+            });
+        });
+        modal.addEventListener('close', () => demo.pause());
 
         projectCards.forEach((card) => {
             card.querySelector('.view-details-btn').addEventListener('click', () => {
@@ -256,6 +273,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 modalButtons.hidden = links.length === 0;
 
                 modal.showModal();
+                modal.scrollTop = 0;
             });
         });
 
