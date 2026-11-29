@@ -1562,11 +1562,6 @@ input:focus, textarea:focus {
     border: 1px solid #dbe4dc;
 }
 
-.project-card-image-natural {
-    height: auto;
-    border: 0;
-}
-
 /* .modal-image-container */
 .modal-image-container {
     width: 100%;
